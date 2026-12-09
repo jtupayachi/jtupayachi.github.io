@@ -1,0 +1,48 @@
+% Carta de presentación genérica en español (no nombra a ninguna empresa).
+% tailor.sh reemplaza el bloque entre BEGIN LETTER y END LETTER con una carta adaptada a la oferta.
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{inter}
+\usepackage[margin=0.9in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\linespread{1.08}
+\urlstyle{same}
+\newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\fecha}{\number\day\ de \ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi\ de \number\year}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Jose Alberto Tupayachi Silva}\\[3pt]
+  {\footnotesize
+  661-365-5289\sep\link{mailto:jtupayac@vols.utk.edu}{jtupayac@vols.utk.edu}\sep\link{mailto:tupayachisja@ornl.gov}{tupayachisja@ornl.gov}\\[1pt]
+  \link{https://www.linkedin.com/in/jose-tupayachi-582339147}{linkedin.com/in/jose-tupayachi-582339147}\sep\link{https://github.com/jtupayachi}{github.com/jtupayachi}\sep\link{https://jtupayachi.github.io/}{jtupayachi.github.io}}
+\end{center}
+\vspace{-4pt}\rule{\linewidth}{0.5pt}
+
+\fecha
+
+% BEGIN LETTER
+Estimado equipo de selección:
+
+Me dirijo a usted con gran interés en esta posición, dado que mi perfil como Ingeniero Industrial y de Sistemas e ingeniero de IA y datos se alinea perfectamente con la necesidad de construir pipelines de datos, automatizar reportes y desplegar flujos de trabajo LLM y RAG para equipos de operaciones. Mi experiencia combina la ingeniería de datos con la inteligencia artificial aplicada, permitiendo convertir datos operativos en decisiones oportunas mediante la automatización de procesos de negocio y la colaboración estrecha con actores de negocio y técnicos en entornos ágiles.
+
+En Indra, lideré la migración de tres tablas centrales con unos 18 millones de clientes desde un almacén Oracle heredado a un lakehouse particionado en AWS (S3, EMR, Hive), logrando cero pérdida de datos. Rediseñé los esquemas en modelos dimensionales y reimplementé la lógica de procedimientos almacenados en PySpark y Scala. Además, ajusté la memoria y los núcleos de los ejecutores de Spark, eliminando derrames de memoria y problemas de archivos pequeños, mientras automatizaba la resolución de entidades y la deduplicación en pipelines ETL/ELT programados en Python, Scala y Shell dentro de ciclos ágiles.
+
+En Oak Ridge National Laboratory, construí un flujo RAG con LangChain y LangGraph que ingiere y contrasta más de 200 artículos técnicos, reduciendo la revisión experta a menos de una hora por lote con trazabilidad completa. Desarrollé un generador de dashboards geoespaciales en lenguaje natural con razonamiento sobre grafos de conocimiento, publicado como imagen Docker pública. Asimismo, en Globokas, automaté reportes de KPI integrando más de 10 fuentes heterogéneas en pipelines unificados de BigQuery, Looker Studio y Power BI, alimentando dashboards ejecutivos con actualización automática para múltiples clientes.
+
+Mi capacidad para comunicar resultados técnicos a stakeholders de negocio, junto con mi experiencia en equipos ágiles y mi dominio de Python, SQL, Spark y AWS, me posicionan como un candidato ideal para su organización. He liderado frentes de IA y datos en proyectos financiados por el DOE, orientando a miembros junior y colaborando con equipos de Operaciones y Finanzas. Estoy convencido de que mi enfoque en la automatización de procesos y la ingeniería de datos aportará valor inmediato a sus equipos de operaciones, y quedo a su disposición para conversar sobre cómo puedo contribuir a sus objetivos estratégicos.
+
+Atentamente,
+
+\vspace{4pt}
+Jose Alberto Tupayachi Silva
+% END LETTER
+
+\end{document}

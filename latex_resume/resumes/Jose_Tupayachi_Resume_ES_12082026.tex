@@ -1,0 +1,188 @@
+% Versión en español del currículum (industria). Traducción de Jose_Tupayachi_Resume_12082026.tex.
+% Compilar con ../build.sh (genera "... Resume-<TAG>_ES.pdf") o directamente con pdflatex.
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{inter}
+\usepackage[margin=0.5in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{needspace}
+
+\definecolor{navy}{HTML}{000000}
+\definecolor{muted}{HTML}{000000}
+\definecolor{bul}{HTML}{000000}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.02}
+\raggedbottom\raggedright
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.05em,itemsep=1.4pt,topsep=2pt,parsep=0pt,partopsep=0pt,
+  label={\textcolor{bul}{\scriptsize$\bullet$}}}
+
+\newcommand{\sep}{\hspace{0.45em}\textcolor{bul}{\textbar}\hspace{0.45em}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+
+\newcommand{\sect}[2][]{\needspace{45pt}\vspace{9pt}%
+  {\color{navy}\bfseries\large\textls[60]{\MakeUppercase{#2}}}{\color{muted}\small\ #1}\\[-6.5pt]
+  {\color{navy}\rule{\linewidth}{0.5pt}}\par\vspace{-1pt}}
+
+\newcommand{\job}[4]{\vspace{3.5pt}\noindent{\bfseries #1}\ {\color{muted}$\cdot$}\ #2\hfill{\color{muted}#3}\par
+  \if\relax\detokenize{#4}\relax\else\vspace{-1pt}{\color{muted}\small\itshape #4}\par\fi\vspace{-1pt}}
+
+\newcommand{\skill}[2]{\noindent\textbf{#1:} #2\par\vspace{2pt}}
+\newcommand{\m}[1]{\textbf{#1}}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\color{navy}\fontsize{22}{26}\selectfont\bfseries Jose Alberto Tupayachi Silva}\\[3pt]
+  {\normalsize\bfseries Ingeniero de Automatización de Procesos e IA \ $\cdot$\ Datos, ML y Flujos de Trabajo Agénticos}\\[3pt]
+  {\color{muted}\footnotesize
+  661-365-5289\sep\link{mailto:jtupayac@vols.utk.edu}{jtupayac@vols.utk.edu}\sep\link{mailto:tupayachisja@ornl.gov}{tupayachisja@ornl.gov}\\[1pt]
+  \link{https://www.linkedin.com/in/jose-tupayachi-582339147}{linkedin.com/in/jose-tupayachi-582339147}\sep\link{https://github.com/jtupayachi}{github.com/jtupayachi}\sep\link{https://jtupayachi.github.io/}{jtupayachi.github.io}}
+\end{center}
+
+%-------------------------------------------------------------------------
+\sect{Resumen}
+Ingeniero Industrial y de Sistemas con experiencia en IA, pipelines de datos, modelos de pronóstico y aprendizaje automático, herramientas de optimización y flujos con LLM en equipos de laboratorio nacional, energía y consultoría. Combina simulación, confiabilidad y ciencia de datos para apoyar la toma de decisiones operativas y técnicas.
+
+%-------------------------------------------------------------------------
+\sect{Habilidades Técnicas}
+\skill{Automatización y Orquestación de Procesos}{Automatización de flujos de trabajo de extremo a extremo, flujos agénticos con LLM (LangGraph, llamado de herramientas), Airflow, Prefect, Databricks Workflows, CI/CD con Jenkins, scripting en Python y Bash/Shell, integraciones con APIs REST/GraphQL y Salesforce, controles automáticos de calidad de datos, monitoreo y alertas, generación de documentos y reportes, automatización de escritorio (PyQt), paralelización (Slurm, GNU Parallel)}
+\skill{Analítica Operativa y de Negocio}{Excel (tablas dinámicas, Power Query, búsquedas, modelos financieros), SQL, Power BI, Tableau, Looker Studio, reportes estandarizados y ad hoc, dashboards operativos, pronósticos de demanda y capacidad, modelado financiero y de productividad}
+\skill{Ingeniería Industrial e Investigación de Operaciones}{Programación lineal, entera, de flujo en redes y estocástica (Gurobi, CPLEX), simulación de eventos discretos (AnyLogic), ingeniería de confiabilidad (Weibull, FMEA, pronóstico de vida útil remanente), monitoreo de condición y detección de fallas, cadena de suministro y logística intermodal, análisis de redes (NetworkX), análisis económico de ingeniería, pruebas de usabilidad, Agile/Scrum, levantamiento de requisitos}
+\skill{IA y Aprendizaje Automático}{Ingeniería de aprendizaje automático, aprendizaje profundo, LLM, RAG, flujos de IA agéntica, CNN, 1D-CNN, Vision Transformers (ViT, Swin), Redes Neuronales de Grafos, TensorFlow, PyTorch, modelado estadístico y predictivo, clustering, regresión, modelos basados en árboles y boosting (Random Forest, LightGBM, XGBoost), ajuste y calibración de modelos, IA explicable}
+\skill{LLM y Frameworks Agénticos}{LangChain, LangGraph, LiteLLM, vLLM, Ollama, llama.cpp, ajuste fino con QLoRA, BERT y sentence transformers, bases de datos vectoriales, grafos de conocimiento (Neo4j), razonamiento guiado por ontologías}
+\skill{Ingeniería de Datos}{Apache Spark (Scala/PySpark), Hadoop/MapReduce, Hive, Kafka, ETL/ELT, procesamiento por lotes y en streaming en tiempo real, Delta Lake, Databricks Workflows, Unity Catalog, dbt, Airflow, Prefect, modelado de datos, resolución de entidades, calidad de datos, detección de anomalías, Snowflake, Amazon Redshift, modelado dimensional, optimización de rendimiento}
+\skill{Nube e Infraestructura}{AWS (S3, EMR, Redshift, SageMaker, ECS), Microsoft Azure, Google Cloud (BigQuery), Docker, Kubernetes, UNIX/Linux, KVM, Slurm y GNU Parallel (HPC), CI/CD, Jenkins, Git, GitLab}
+\skill{Bases de Datos}{PostgreSQL, MySQL, SQL Server, MongoDB, Cassandra, Neo4j}
+\skill{Lenguajes}{Python, SQL, Scala, Java, R, SAS, STATA, SPSS, Bash, Dart, PHP, C++, CUDA}
+\skill{Web, Móvil y APIs}{Django, Flask, Streamlit, Dash, React, Flutter, Laravel, GetX, APIs REST y GraphQL, Power BI, Tableau, Looker Studio}
+\skill{Certificaciones}{Microsoft Fabric DP-600 y DP-700, MS Transact-SQL (T-SQL), AWS, Google Cloud}
+
+%-------------------------------------------------------------------------
+\sect{Experiencia}
+\job{Desarrollador}{Oak Ridge National Laboratory}{Mar 2025 -- Actualidad}{Oak Ridge, TN}
+\begin{itemize}
+\item Desplegué un flujo RAG con LangChain/LangGraph (Qwen y Llama en Ollama, BD vectorial) para ingestar y contrastar más de 200 artículos técnicos con trazabilidad de fuentes.
+\item Ajusté finamente un Swin Transformer para validar datos de velocidad y dirección del viento de estaciones meteorológicas distribuidas para modelos de plumas atmosféricas, y construí modelos 1D-CNN explicables para predicción de clima extremo.
+\item Construí un generador de dashboards geoespaciales en lenguaje natural con razonamiento sobre grafos de conocimiento y autovalidación del agente (llama.cpp, LangChain, vLLM); registrado como divulgación de PI en ORNL (2026) y publicado como imagen Docker pública.
+\item Desplegué un driver de análisis espectral ToF-SIMS acelerado por GPU (cuML) que procesa de extremo a extremo archivos crudos IONTOF (.itax/.itmx) mediante métodos lineales (PCA) y no lineales (autoencoder).
+\end{itemize}
+
+\job{Asistente de Investigación de Posgrado}{University of Tennessee, Knoxville}{Ago 2022 -- Actualidad}{Knoxville, TN}
+\begin{itemize}
+\item Me desempeñé como Ingeniero Líder de IA/Datos del gemelo digital de carga DOE ARPA-E RECOIL (\$3M), construyendo los flujos de optimización de rutas, pronóstico de demanda y asistente LLM en una red intermodal nacional.
+\item Paralelicé y programé experimentos en HPC (Slurm, GNU Parallel) y orienté a estudiantes junior en desarrollo de modelos y flujos de Git; dirigí un taller de Git para una clase de métodos de investigación.
+\item Publiqué apps móviles de salud en Flutter para Android, iOS, watchOS y Wear OS (SmartShots, Active Caregiver's Toolkit) en App Store y Google Play; SmartShots ganó el IISE DAIS Student Mobile App Competition.
+\item Desarrollé pronósticos de fallas descentralizados (federados) para equipos industriales, detectando fallas y estimando la vida útil remanente en activos distribuidos sin centralizar datos crudos (\textit{Computers \& Electrical Engineering}, 2026).
+\item Construí un optimizador de ruteo intermodal guiado por ontologías (optimización lineal) y una GCN de Tráfico y Clima para pronosticar la demanda de carga de VE (arXiv:2510.09048).
+\end{itemize}
+
+\job{Ingeniero de Datos}{Indra}{Mar 2022 -- Ago 2022}{}
+\begin{itemize}
+\item Lideré la migración de 3 tablas centrales (~18M de clientes) desde un almacén Oracle heredado a un lakehouse particionado en AWS (S3, EMR, Hive), rediseñando esquemas en modelos dimensionales en estrella y reimplementando procedimientos almacenados en PySpark/Scala.
+\item Ajusté memoria y núcleos de ejecutores de Spark, umbrales de broadcast join, poda de particiones y compactación de archivos para resolver derrames de shuffle por OOM y cuellos de botella de archivos pequeños.
+\item Construí flujos automáticos de resolución de entidades y deduplicación sobre la base de 18M de clientes, junto con pipelines ETL/ELT programados en Python, Scala y Shell sobre UNIX/Linux.
+\item Automaticé CI/CD con Jenkins (compilaciones, pruebas unitarias, despliegues y rollbacks) y construí un motor de calidad de datos para perfilado, validación, detección de deriva y alertas.
+\end{itemize}
+
+\job{Analista de Inteligencia de Negocios}{Globokas}{Ene 2022 -- Mar 2022}{}
+\begin{itemize}
+\item Integré fuentes transaccionales, de cobranzas, facturación y centros de pago en pipelines unificados de BigQuery, Looker Studio y Power BI para reportes de clientes.
+\item Desarrollé reportes estandarizados y ad hoc para clientes, y diseñé los procedimientos de recolección de datos y reportes usados por los equipos de operaciones.
+\end{itemize}
+
+\job{Analista de Datos}{Enel Distribuci\'on}{Nov 2020 -- Dic 2021}{}
+\begin{itemize}
+\item Segmenté 1.6M de clientes de servicios públicos con K-Means y clustering jerárquico según historial de pagos y datos demográficos para focalizar campañas de cobranza.
+\item Construí una aplicación de escritorio en PyQt para automatizar la verificación de facturas y el procesamiento de casos especiales en el flujo de facturación.
+\item Realicé análisis operativo continuo (cobranzas, facturación, pagos) con Excel, SQL/T-SQL, Power BI y Tableau.
+\item Colaboré con Finanzas para construir modelos de costos y productividad en Excel para operaciones de cobranza, apoyando decisiones de presupuesto y dotación de personal.
+\item Coordiné con Sistemas de Operaciones y TI para resolver incidencias de datos y sistemas en bases de datos SQL Server e integraciones API de Salesforce.
+\end{itemize}
+
+\job{Desarrollador, Valorización de Carteras}{GPS Management}{Ago 2020 -- Nov 2020}{}
+\begin{itemize}
+\item Automaticé el flujo de calificación de préstamos con aprendizaje automático y modelos financieros para la recuperación de cartera morosa (NPL) y valorización de carteras (presentado en POMS Lima, 2022).
+\end{itemize}
+
+\job{Practicante de TI}{Quiron Salud}{Ene 2019 -- Ago 2019}{}
+\begin{itemize}
+\item Mantuve los sistemas de información de planes de salud y apoyé la integración de historias clínicas electrónicas y la administración de bases de datos para las operaciones clínicas.
+\item Coordiné con operaciones clínicas y con el grupo de sistemas de TI para que los problemas técnicos se identificaran, atendieran y resolvieran oportunamente.
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\sect{Proyectos}
+\job{RECOIL}{Gemelo Digital Cognitivo para el Transporte de Carga}{Jul 2024 -- Mar 2026}{Ingeniero Líder de IA/Datos \ $\cdot$\ Financiamiento: DOE ARPA-E, \$3M (DE-AR0001780) \ $\cdot$\ \link{https://m1.recoil.ise.utk.edu}{\nolinkurl{m1.recoil.ise.utk.edu}}}
+\begin{itemize}
+\item Modelé una red nacional de carga de EE.\,UU. de más de 100 nodos intermodales (carretera, ferrocarril, vía fluvial, carga de VE); el optimizador GIS guiado por ontologías proyecta una reducción de 15--20\% de CO$_2$ por ruta frente a escenarios base solo con camiones (arXiv:2410.18089).
+\item Construí y publiqué la GCN de Tráfico y Clima con datos de ChargePoint (86 estaciones, 13 meses), logrando MAE 0.064 y RMSE 0.573 (error más de 10x menor que XGBoost, Random Forest, LightGBM y SVM) (arXiv:2510.09048).
+\item Desplegué un asistente de análisis de compensaciones (grafo de conocimiento en Neo4j, embeddings vectoriales, índice BERT) y un ciclo de retroalimentación en streaming para reoptimizar el ruteo ante cambios de clima, tráfico y demanda.
+\end{itemize}
+
+\job{Interfaz de Análisis Geoespacial Automatizado}{ORNL}{Mar 2025 -- Actualidad}{Desarrollador \ $\cdot$\ Financiamiento: Nuclear Safety R\&D (NSRD) \ $\cdot$\ \link{https://github.com/jtupayachi/smartgiscavp}{\nolinkurl{github.com/jtupayachi/smartgiscavp}} \ $\cdot$\ \link{https://demo2.recoil.ise.utk.edu}{\nolinkurl{demo2.recoil.ise.utk.edu}}}
+\begin{itemize}
+\item Interfaz LLM de extremo a extremo para consultar, procesar y visualizar datos espaciales en lenguaje natural, con autovalidación del agente; un pipeline de doble LLM (planificador y programador) genera, compila y sirve aplicaciones React de varias páginas a partir de solicitudes en lenguaje llano.
+\end{itemize}
+
+\job{Driver de Análisis Espectral ToF-SIMS}{ORNL}{Mar 2025 -- Actualidad}{Desarrollador \ $\cdot$\ Financiamiento: Fusion Energy Sciences (FES) \ $\cdot$\ \link{https://github.com/jtupayachi/tof-sims-driver}{\nolinkurl{github.com/jtupayachi/tof-sims-driver}}}
+\begin{itemize}
+\item Driver acelerado por GPU (cuML) para el análisis espectral de extremo a extremo de archivos crudos IONTOF ToF-SIMS mediante métodos lineales (PCA) y no lineales (autoencoder).
+\end{itemize}
+
+\job{SmartShots}{Tennessee Dept.\ of Health}{Dic 2023 -- Dic 2024}{Desarrollador Full-Stack \ $\cdot$\ Financiamiento: TN Dept.\ of Health \ $\cdot$\ \link{https://play.google.com/store/apps/details?id=com.ilab.smartshots}{\nolinkurl{play.google.com/store/apps/details?id=com.ilab.smartshots}}}
+\begin{itemize}
+\item Construí el backend en Laravel y la app en Flutter (notificaciones en tiempo real, búsqueda de proveedores de vacunación cercanos) para mejorar el acceso a la vacunación infantil en Tennessee; publicada en App Store y Google Play; documentada en \textit{Health Informatics Journal} (2026).
+\end{itemize}
+
+\job{Active Caregiver's Toolkit (ACTAPP)}{Hillman Emergent Innovation (HEI)}{Jul 2024 -- Actualidad}{Desarrollador Móvil \ $\cdot$\ Financiamiento: HEI \ $\cdot$\ \link{https://play.google.com/store/apps/details?id=com.ilabutk.fe_rich}{\nolinkurl{play.google.com/store/apps/details?id=com.ilabutk.fe_rich}}}
+\begin{itemize}
+\item Construí una app de actividad física en Flutter (Dart 3, GetX) para cuidadores de zonas rurales de los Apalaches, con un chatbot de preguntas frecuentes que registra métricas de interacción y participación para el análisis conductual del estudio bajo protocolos IRB, sin conservar datos personales.
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\sect{Educación}
+\job{M.S., Ingeniería Industrial}{University of Tennessee, Knoxville}{Ago 2022 -- May 2024}{Promedio (GPA) 3.93}
+\job{B.S., Ingeniería Industrial}{Pontificia Universidad Católica del Perú}{Mar 2014 -- May 2019}{}
+
+%-------------------------------------------------------------------------
+\sect{Premios y Distinciones}
+\begin{itemize}
+\item \m{IISE Future Faculty Fellow} (2025--2026), EE.\,UU.
+\item \m{Best Paper Award}, CIE51, Conferencia sobre Computación e Ingeniería Industrial, Sídney (2024)
+\item \m{Ganador, IISE DAIS Student Mobile App Competition}, proyecto SmartShots, Montreal (2024)
+\item \m{HIDA Helmholtz Visiting Researcher}, Karlsruhe Institute of Technology, Alemania (2024)
+\item \m{Holiday Fellowship}, University of Tennessee, Knoxville (2022, 2023, 2024)
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\sect{Publicaciones Seleccionadas}
+\begin{itemize}[itemsep=1.2pt]
+\item \m{Tupayachi, J.}, Xu, H., \& Yu, X.-Y. (2026). \link{https://arxiv.org/abs/2511.20656}{Context-aware visual prompting: Automating geospatial web dashboards using large language models for decision support}. \textit{International Journal of Applied Earth Observation and Geoinformation} (IF: 8.2).
+\item \m{Tupayachi, J.}, Khan, A. N., \& Li, X. (2026). \link{https://doi.org/10.1016/j.compeleceng.2026.111023}{Scalable decentralized prognostics for industrial systems under data heterogeneity}. \textit{Computers \& Electrical Engineering, 133}, 111023 (IF: 5.5).
+\item Khan, A. N., \m{Tupayachi, J.}, Dabbs, W., Chamberlin, S., Yao, B., \& Li, X. (2026). \link{https://doi.org/10.1038/s41746-026-03100-8}{CliniSense AI for automated clinical skills assessment with real-time feedback}. \textit{npj Digital Medicine} (IF: 18.0).
+\item Wyatt, T. H., Lowe, S., \m{Tupayachi, J.}, \& Li, X. (2026). \link{https://doi.org/10.1177/14604582261419334}{Design and usability testing of SmartSHOTS: A mobile app to reduce vaccine barriers for children 0--24 months}. \textit{Health Informatics Journal, 32}(1) (IF: 2.2).
+\item Xu, H., Sun, Y., \m{Tupayachi, J.}, Omitaomu, O., Zlatanova, S., \& Li, X. (2026). \link{https://doi.org/10.1016/j.cie.2026.112464}{Towards autonomous freight intermodal optimization via generative AI and agentic digital twins}. \textit{Computers \& Industrial Engineering}, 112464 (IF: 7.3).
+\item \textit{Además:} 2 artículos de revista (Smart Cities IF: 6.6, Drones IF: 5.2), 3 de conferencia, 3 pre-prints y charlas en IISE, INFORMS, ACM SIGSPATIAL y ANS. Más: \url{https://scholar.google.com/citations?user=Kyn6Et8AAAAJ}
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\sect{Referencias}
+\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textbf{Xueping Li}, Profesor, UTK \ $\cdot$\ xli27@utk.edu &
+\textbf{Xiao-Ying Yu}, Jefa de Grupo, ORNL \ $\cdot$\ yuxiaoying@ornl.gov \\
+\textbf{Bill Hicks}, Instructor, UTK \ $\cdot$\ william.hicks@tennessee.edu &
+\textbf{Carla Arbogast}, Directora MSIE, UTK \ $\cdot$\ carboga1@utk.edu
+\end{tabularx}
+
+\end{document}

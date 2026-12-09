@@ -1,0 +1,47 @@
+% Generic English cover letter (names no employer).
+% tailor.sh replaces the block between BEGIN LETTER and END LETTER with a letter tailored to the job.
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{inter}
+\usepackage[margin=0.9in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\linespread{1.08}
+\urlstyle{same}
+\newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Jose Alberto Tupayachi Silva}\\[3pt]
+  {\footnotesize
+  661-365-5289\sep\link{mailto:jtupayac@vols.utk.edu}{jtupayac@vols.utk.edu}\sep\link{mailto:tupayachisja@ornl.gov}{tupayachisja@ornl.gov}\\[1pt]
+  \link{https://www.linkedin.com/in/jose-tupayachi-582339147}{linkedin.com/in/jose-tupayachi-582339147}\sep\link{https://github.com/jtupayachi}{github.com/jtupayachi}\sep\link{https://jtupayachi.github.io/}{jtupayachi.github.io}}
+\end{center}
+\vspace{-4pt}\rule{\linewidth}{0.5pt}
+
+\today
+
+% BEGIN LETTER
+Dear Hiring Manager,
+
+I am writing to express my strong interest in the Assistant Professor position in the Information Technology Department at Georgia Gwinnett College. As an Industrial Engineering Ph.D. candidate at the University of Tennessee, Knoxville and a researcher at Oak Ridge National Laboratory, I specialize in building AI, optimization, and simulation systems for transportation, health, and materials science, aligning directly with your department’s focus on Artificial Intelligence and Computer System Engineering.
+
+My research experience strongly matches the technical requirements of this role. At Oak Ridge National Laboratory, I built a multi-pathway Vision Transformer agentic pipeline that classifies microstructure across 1,000+ SEM images, replacing days-per-batch expert annotation with reproducible classification. Additionally, I deployed a LangChain/LangGraph RAG workflow that ingests and cross-references 200+ technical papers, cutting expert review time to under 1 hour per batch with full source traceability. These projects demonstrate my ability to develop advanced AI systems that solve complex engineering problems efficiently.
+
+I also bring significant experience in data engineering and student mentorship. As Lead AI/Data Engineer on the \$3M DOE ARPA-E RECOIL project, I owned the AI workstream across 100+ intermodal nodes, automating route optimization and demand forecasting behind a production LLM chatbot that reduced stakeholder Cycle Time to Action from hours to minutes. In my teaching assistant roles, I held office hours for simulation courses, led hands-on labs for about 25 students linking discrete-event simulation to deep reinforcement learning, and mentored junior students in model development and Git workflows to improve research efficiency.
+
+I am committed to improving access to higher education and fostering an inclusive learning environment for students from various backgrounds. My experience as a guest lecturer on digital twins and a workshop leader on Git and research collaboration tools reflects my dedication to innovative teaching and mentoring. I am eager to contribute to your organization’s mission through scholarship, advising, and effective instruction, and I look forward to the opportunity to discuss how my background in AI and data science can support your department’s goals.
+
+Sincerely,
+
+\vspace{4pt}
+Jose Alberto Tupayachi Silva
+% END LETTER
+
+\end{document}

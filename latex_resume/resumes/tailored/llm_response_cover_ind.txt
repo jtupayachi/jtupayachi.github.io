@@ -1,0 +1,11 @@
+{
+  "employer": null,
+  "position": "Machine Learning Analyst",
+  "contact": null,
+  "paragraphs": [
+    "I am writing to express my strong interest in the Machine Learning Analyst position at your organization. As an Industrial and Systems Engineer and AI Data Engineer, I specialize in automating business processes and developing machine learning models that turn operational data into timely, high-quality decisions.",
+    "My experience directly aligns with the requirement to develop and refine machine learning models. At the University of Tennessee, I built a Traffic-Weather Graph Convolutional Network for EV charging-demand forecasting that achieved a Mean Absolute Error of 0.064, which was more than ten times lower than classical baselines. Additionally, I fine-tuned a Swin Transformer at Oak Ridge National Laboratory to quality-screen wind speed and direction data, ensuring data integrity before it fed into atmospheric plume models.",
+    "I also bring substantial experience in data analysis and validation. At Indra, I led the migration of three core tables containing approximately 18 million customer records from a legacy Oracle warehouse to an AWS lakehouse with zero data loss. I further developed an automated data-quality engine that includes profiling, validation rules, and drift detection to catch issues before they impact downstream reporting, ensuring the accuracy and reliability of results.",
+    "I am confident that my background in operations research, simulation, and machine learning will allow me to contribute effectively to your team. I am skilled at communicating findings to stakeholders and have successfully partnered with Operations and Finance teams to support planning and analysis. I look forward to the opportunity to discuss how my specific experience can support your organization's objectives."
+  ]
+}

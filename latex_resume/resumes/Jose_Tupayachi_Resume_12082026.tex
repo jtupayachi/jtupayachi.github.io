@@ -1,0 +1,249 @@
+% Single source for BOTH resumes. Run ../build.sh to produce:
+%   resumes/Jose Alberto Tupayachi Silva - Resume-<TAG>_ind.pdf       (industry; also copied to ../main.pdf)
+%   resumes/Jose Alberto Tupayachi Silva - Resume-<TAG>_Teaching.pdf  (teaching)
+% Text outside any \ifteaching block appears in both versions.
+%   Teaching only:  \ifteaching ...text... \fi
+%   Industry only:  \ifteaching\else ...text... \fi
+%   Different text: \ifteaching ...teaching... \else ...industry... \fi
+% Compiling this file directly (e.g. in VS Code) gives the industry version.
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{inter}
+\usepackage[margin=0.5in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{needspace}
+
+\newif\ifteaching
+\ifdefined\TEACHING\teachingtrue\fi
+
+\definecolor{navy}{HTML}{000000}
+\definecolor{muted}{HTML}{000000}
+\definecolor{bul}{HTML}{000000}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.04}
+\raggedbottom\raggedright
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.05em,itemsep=1.4pt,topsep=2pt,parsep=0pt,partopsep=0pt,
+  label={\textcolor{bul}{\scriptsize$\bullet$}}}
+
+\newcommand{\sep}{\hspace{0.45em}\textcolor{bul}{\textbar}\hspace{0.45em}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+
+\newcommand{\sect}[2][]{\needspace{45pt}\vspace{9pt}%
+  {\color{navy}\bfseries\large\textls[60]{\MakeUppercase{#2}}}{\color{muted}\small\ #1}\\[-6.5pt]
+  {\color{navy}\rule{\linewidth}{0.5pt}}\par\vspace{-1pt}}
+
+\newcommand{\job}[4]{\vspace{3.5pt}\noindent{\bfseries #1}\ {\color{muted}$\cdot$}\ #2\hfill{\color{muted}#3}\par
+  \if\relax\detokenize{#4}\relax\else\vspace{-1pt}{\color{muted}\small\itshape #4}\par\fi\vspace{-1pt}}
+
+\newcommand{\skill}[2]{\noindent\textbf{#1:} #2\par\vspace{2pt}}
+\newcommand{\m}[1]{\textbf{#1}}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\color{navy}\fontsize{22}{26}\selectfont\bfseries Jose Alberto Tupayachi Silva}\\[3pt]
+  {\normalsize\bfseries \ifteaching Ph.D. Candidate, Industrial Engineering \ $\cdot$\ AI \& Data Researcher\else AI \& Process Automation Engineer \ $\cdot$\ Data, ML \& Agentic Workflows\fi}\\[3pt]
+  {\color{muted}\footnotesize
+  661-365-5289\sep\link{mailto:jtupayac@vols.utk.edu}{jtupayac@vols.utk.edu}\sep\link{mailto:tupayachisja@ornl.gov}{tupayachisja@ornl.gov}\\[1pt]
+  \link{https://www.linkedin.com/in/jose-tupayachi-582339147}{linkedin.com/in/jose-tupayachi-582339147}\sep\link{https://github.com/jtupayachi}{github.com/jtupayachi}\sep\link{https://jtupayachi.github.io/}{jtupayachi.github.io}}
+\end{center}
+
+%-------------------------------------------------------------------------
+\sect{Summary}
+\ifteaching
+Industrial Engineering Ph.D. candidate at the University of Tennessee, Knoxville and researcher at Oak Ridge National Laboratory, working on AI, optimization, and simulation for transportation, healthcare, and materials science. Teaching assistant in simulation, reliability, and engineering management, with prior industry experience in data pipelines and analytics.
+\else
+Industrial \& Systems Engineer working on AI, data pipelines, forecasting and ML models, optimization tools, and LLM workflows across national-lab, energy, and consulting teams. Combines simulation, reliability, and data science to support operational and technical decision-making.
+\fi
+
+
+%-------------------------------------------------------------------------
+\sect{Technical Skills}
+\ifteaching\else\skill{Process Automation \& Orchestration}{End-to-end workflow automation, agentic LLM workflows (LangGraph, tool calling), Airflow, Prefect, Databricks Workflows, Jenkins CI/CD, Python and Bash/Shell scripting, REST/GraphQL and Salesforce API integrations, automated data-quality checks, monitoring and alerting, document and report generation, desktop automation (PyQt), batch parallelization (Slurm, GNU Parallel)}
+\fi
+\skill{Operations \& Business Analytics}{Excel (pivot tables, Power Query, lookups, financial models), SQL, Power BI, Tableau, Looker Studio, standardized and ad hoc reporting, operational dashboards, demand and capacity forecasting, financial and productivity modeling, data-gathering and reporting procedures}
+\skill{Industrial Engineering \& Operations Research}{Linear, integer, network-flow and stochastic programming (Gurobi, CPLEX), discrete-event simulation (AnyLogic), reliability engineering (Weibull, FMEA, remaining-useful-life prognostics), condition monitoring and fault detection, supply chain and intermodal logistics, network analysis (NetworkX), engineering economic analysis, usability testing, Agile/Scrum, requirements gathering}
+\skill{AI \& Machine Learning}{Machine learning engineering, deep learning, LLMs, RAG, agentic AI workflows, CNNs, 1D-CNN, Vision Transformers (ViT, Swin), Graph Neural Networks, TensorFlow, PyTorch, statistical and predictive modeling, clustering, regression, tree-based and boosting models (Random Forest, LightGBM, XGBoost), model tuning and calibration, explainable AI}
+\skill{LLM \& Agentic Frameworks}{LangChain, LangGraph, LiteLLM, vLLM, Ollama, llama.cpp, QLoRA fine-tuning, BERT and sentence transformers, vector databases, knowledge graphs (Neo4j), ontology-guided reasoning}
+\skill{Data Engineering}{Apache Spark (Scala/PySpark), Hadoop/MapReduce, Hive, Kafka, ETL/ELT, batch and real-time streaming, Delta Lake, Databricks Workflows, Unity Catalog, dbt, Airflow, Prefect, data modeling, entity resolution, data quality, anomaly detection, Snowflake, Amazon Redshift, dimensional modeling, performance optimization}
+\skill{Cloud \& Infrastructure}{AWS (S3, EMR, Redshift, SageMaker, ECS), Microsoft Azure, Google Cloud (BigQuery), Docker, Kubernetes, UNIX/Linux, KVM, Slurm and GNU Parallel (HPC), CI/CD, Jenkins, Git, GitLab}
+\skill{Databases}{PostgreSQL, MySQL, SQL Server, MongoDB, Cassandra, Neo4j}
+\skill{Languages}{Python, SQL, Scala, Java, R, SAS, STATA, SPSS, Bash, Dart, PHP, C++, CUDA}
+\skill{Web, Mobile \& APIs}{Django, Flask, Streamlit, Dash, React, Flutter, Laravel, GetX, REST and GraphQL APIs, Power BI, Tableau, Looker Studio}
+\ifteaching\skill{Geospatial \& Networks}{NetworkX, WMS, GeoServer, OverPass API, Turf.js}\fi
+\skill{Certifications}{Microsoft Fabric DP-600 and DP-700, MS Transact-SQL (T-SQL), AWS, Google Cloud}
+
+%-------------------------------------------------------------------------
+\sect{Experience}
+\job{Developer}{Oak Ridge National Laboratory}{Mar 2025 -- Present}{Oak Ridge, TN \ifteaching\ $\cdot$\ DOE Fusion Energy Sciences, EM and NSRD programs\fi}
+\begin{itemize}
+\item Deployed a LangChain/LangGraph RAG workflow (Qwen and Llama via Ollama, vector DB) to ingest and cross-reference 200+ technical papers with source traceability.
+\item Fine-tuned a Swin Transformer to screen wind speed and direction data from distributed weather stations for atmospheric plume models, and built explainable 1D-CNN models for extreme-weather forecasting.
+\item Built a natural-language geospatial dashboard generator with knowledge-graph reasoning and agent self-validation (llama.cpp, LangChain, vLLM); filed as an ORNL IP disclosure (2026) and released as a public Docker image.
+\item Deployed a GPU-accelerated (cuML) ToF-SIMS spectral analysis driver that processes raw IONTOF instrument files (.itax/.itmx) end to end using linear (PCA) and nonlinear (autoencoder) methods.
+\end{itemize}
+
+\job{Graduate Research Assistant}{University of Tennessee, Knoxville}{Aug 2022 -- Present}{Knoxville, TN\ifteaching \ $\cdot$\ Advisors: Dr.\ Xueping Li (UTK) and Dr.\ Xiao-Ying Yu (ORNL)\fi}
+\begin{itemize}
+\item Served as Lead AI/Data Engineer on the \$3M DOE ARPA-E RECOIL freight digital twin, building routing, demand forecasting, and LLM assistant workflows across a national intermodal network.
+\item Parallelized and scheduled experiment runs on HPC (Slurm, GNU Parallel) and mentored junior students in model development and Git workflows; led a Git workshop for a research-methods class.
+\item Shipped Flutter mobile health apps for Android, iOS, watchOS, and Wear OS (SmartShots, Active Caregiver's Toolkit) on the App Store and Google Play; SmartShots won the IISE DAIS Student Mobile App Competition.
+\item Developed decentralized (federated) prognostics models for industrial equipment to detect faults and estimate remaining useful life across distributed assets without centralizing raw sensor data (\textit{Computers \& Electrical Engineering}, 2026).
+\item Built an ontology-guided intermodal routing optimizer (linear optimization) and a Traffic-Weather GCN for EV charging-demand forecasting (arXiv:2510.09048).
+\end{itemize}
+
+\job{Data Engineer}{Indra}{Mar 2022 -- Aug 2022}{}
+\begin{itemize}
+\item Led the migration of 3 core tables (~18M customers) from a legacy Oracle warehouse to a partitioned AWS lakehouse (S3, EMR, Hive), redesigning schemas into dimensional star models and rewriting stored-procedure logic in PySpark/Scala.
+\item Tuned Spark executor memory and cores, broadcast-join thresholds, partition pruning, and file coalescing to resolve OOM shuffle spills and small-file bottlenecks.
+\item Built automated entity resolution and deduplication across the 18M-record client base, along with scheduled ETL/ELT pipelines in Python, Scala, and Shell on UNIX/Linux.
+\item Automated CI/CD with Jenkins (builds, unit tests, deployments, rollbacks) and built a data-quality engine for profiling, validation rules, drift detection, and alerting.
+\end{itemize}
+
+\job{Business Intelligence Analyst}{Globokas}{Jan 2022 -- Mar 2022}{}
+\begin{itemize}
+\item Integrated transactional, collections, billing, and payment-center feeds into unified BigQuery, Looker Studio, and Power BI reporting pipelines for business clients.
+\item Developed standardized and ad hoc client reports and designed data-gathering and reporting procedures for operations teams.
+\end{itemize}
+
+\job{Data Analyst}{Enel Distribuci\'on}{Nov 2020 -- Dec 2021}{}
+\begin{itemize}
+\item Segmented 1.6M utility customers using K-Means and hierarchical clustering on payment history and demographics to target collection campaigns.
+\item Built a PyQt desktop application to automate invoice verification and special-case handling in the billing workflow.
+\item Delivered ongoing operational analysis (collections, billing, payments) using Excel, SQL/T-SQL, Power BI, and Tableau dashboards.
+\item Partnered with Finance to build Excel cost and productivity models for collection operations, supporting budgeting and staffing decisions.
+\item Coordinated with Operations Systems and IT to resolve data and system issues across SQL Server databases and Salesforce API integrations.
+\end{itemize}
+
+\job{Developer, Portfolio Valuation}{GPS Management}{Aug 2020 -- Nov 2020}{}
+\begin{itemize}
+\item Automated the loan-scoring workflow with machine learning and financial models for non-performing loan (NPL) recovery and portfolio valuation (presented at POMS Lima, 2022).
+\end{itemize}
+
+\job{IT Intern}{Quiron Salud}{Jan 2019 -- Aug 2019}{}
+\begin{itemize}
+\item Maintained healthcare plan information systems and supported electronic health record integration and database administration for clinical operations.
+\item Coordinated with clinical operations and the IT systems group so technical issues were identified, addressed and resolved in a timely manner.
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\ifteaching
+\sect{Teaching Experience}
+\job{Teaching Assistant, Industrial \& Systems Engineering}{University of Tennessee, Knoxville}{Fall 2022 -- Fall 2026}{IE 406/408 Simulation \ $\cdot$\ IE 483 Reliability Engineering \ $\cdot$\ IE 533 Engineering Management}
+\begin{itemize}
+\item \m{IE 406/408 Simulation (Fall 2022):} held TA office hours on AnyLogic simulation modeling and led a hands-on lab for \m{about 25 students} linking discrete-event simulation to deep reinforcement learning (wildfire-suppression MDP benchmarked against nearest-unit and priority-queue heuristics), based on my ANNSIM 2024 paper.
+\item \m{IE 483 Reliability Engineering (Spring 2023):} contributed to exam and homework preparation and ran a Weibull and FMEA workshop (maximum-likelihood fits, remaining-useful-life estimates, Risk Priority Numbers) on real industrial sensor failure data.
+\item \m{IE 533 Theory and Practice of Engineering Management (Fall 2026, current):} give written feedback on student assignments and assist with grading.
+\end{itemize}
+\job{Guest Lecture and Workshop}{UCF \ $\cdot$\ University of Tennessee, Knoxville}{}{}
+\begin{itemize}
+\item \m{Guest lecture on digital twins} at the University of Central Florida with Prof.\ Soheil Sabri, using intermodal freight case studies from RECOIL.
+\item \m{Git workshop} for a UTK research-methods class, teaching version control and collaboration tools through day-to-day research examples.
+\end{itemize}
+\fi
+
+\sect{Projects}
+\job{RECOIL}{Cognitive Freight Transportation Digital Twin}{Jul 2024 -- Mar 2026}{Lead AI/Data Engineer \ $\cdot$\ Funding: DOE ARPA-E, \$3M (DE-AR0001780) \ $\cdot$\ \link{https://m1.recoil.ise.utk.edu}{\nolinkurl{m1.recoil.ise.utk.edu}}}
+\begin{itemize}
+\item Modeled a U.S. freight network of 100+ intermodal nodes (road, rail, waterway, EV charging); the ontology-guided GIS optimizer projects 15--20\% lower per-route CO$_2$ versus truck-only baselines (arXiv:2410.18089).
+\item Built and published the Traffic-Weather GCN on ChargePoint data (86 stations, 13 months), achieving MAE 0.064 and RMSE 0.573 \ifteaching against SVM 0.649, XGBoost 0.941, Random Forest 0.936, LightGBM 0.948 and Linear Regression 1.022 MAE\else (over 10x lower error than XGBoost, Random Forest, LightGBM and SVM baselines)\fi{} (arXiv:2510.09048).
+\item Deployed a trade-off analysis assistant (Neo4j knowledge graph, vector embeddings, BERT literature index) and a streaming feedback loop to re-optimize routing under weather, traffic, and demand changes.
+\end{itemize}
+
+\job{Automated Geospatial Analysis Interface}{ORNL}{Mar 2025 -- Present}{Developer \ $\cdot$\ Funding: Nuclear Safety R\&D (NSRD)\ifteaching\ $\cdot$\ ORNL IP disclosure (2026)\fi \ $\cdot$\ \link{https://github.com/jtupayachi/smartgiscavp}{\nolinkurl{github.com/jtupayachi/smartgiscavp}} \ $\cdot$\ \link{https://demo2.recoil.ise.utk.edu}{\nolinkurl{demo2.recoil.ise.utk.edu}}}
+\begin{itemize}
+\item End-to-end LLM interface that lets non-expert users query, process and visualize spatial datasets in natural language, with agent self-validation; a dual-LLM pipeline (planner and coder) generates, builds and serves multi-page React apps from plain-language requests.
+\end{itemize}
+
+\job{ToF-SIMS Spectral Analysis Driver}{ORNL}{Mar 2025 -- Present}{Developer \ $\cdot$\ Funding: Fusion Energy Sciences (FES) \ $\cdot$\ \link{https://github.com/jtupayachi/tof-sims-driver}{\nolinkurl{github.com/jtupayachi/tof-sims-driver}}}
+\begin{itemize}
+\item GPU-accelerated (cuML) driver for end-to-end spectral analysis of raw IONTOF ToF-SIMS files using linear (PCA) and nonlinear (autoencoder) methods.
+\end{itemize}
+
+\job{SmartShots}{Tennessee Dept.\ of Health}{Dec 2023 -- Dec 2024}{Full-Stack Developer \ $\cdot$\ Funding: TN Dept.\ of Health\ifteaching\ $\cdot$\ Winner, IISE DAIS Student Mobile App Competition 2024\fi \ $\cdot$\ \link{https://play.google.com/store/apps/details?id=com.ilab.smartshots}{\nolinkurl{play.google.com/store/apps/details?id=com.ilab.smartshots}}}
+\begin{itemize}
+\item Built the Laravel backend and Flutter app (real-time notifications, nearby vaccination-provider lookup) to improve childhood vaccination access across Tennessee; published on the App Store and Google Play and documented in \textit{Health Informatics Journal} (2026).
+\end{itemize}
+
+\job{Active Caregiver's Toolkit (ACTAPP)}{Hillman Emergent Innovation (HEI)}{Jul 2024 -- Present}{Mobile Developer \ $\cdot$\ Funding: HEI \ $\cdot$\ \link{https://play.google.com/store/apps/details?id=com.ilabutk.fe_rich}{\nolinkurl{play.google.com/store/apps/details?id=com.ilabutk.fe_rich}}}
+\begin{itemize}
+\item Built a Flutter (Dart 3, GetX) physical-activity app for rural Appalachian caregivers with an integrated FAQ chatbot that logs interaction, navigation and engagement metrics, feeding the study's behavioral-outcome analysis under IRB protocols with no PII retained.
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\ifteaching
+\sect{Mentorship \& Leadership}
+\begin{itemize}
+\item \m{Mentored junior students} in model development, GitHub and GNU Parallel for faster execution; as \m{Lead AI/Data Engineer} of the \$3M RECOIL project, led its AI/data workstream.
+\item \m{Senator}, UTK Graduate Student Senate, Industrial and Systems Engineering (2025): represented students and advocated for academic and professional development opportunities.
+\item \m{Peer reviewer} for 13 journals and conferences: PLOS ONE, Information Systems Frontiers, IISE Transactions, Optimization Letters, Software: Practice and Experience, Journal of Robotics, Journal of Sensors, IEEE IoT Magazine, J.\ Asian Architecture and Building Eng., IUI 2026, Winter Simulation Conference 2025, IISE Annual 2025, IEOM 2025.
+\end{itemize}
+\fi
+
+%-------------------------------------------------------------------------
+\sect{Education}
+\ifteaching
+\job{Ph.D., Industrial Engineering}{University of Tennessee, Knoxville}{May 2024 -- May 2027 (expected)}{Advisors: Dr.\ Xueping Li and Dr.\ Xiao-Ying Yu (ORNL)}
+\fi
+\job{M.S., Industrial Engineering}{University of Tennessee, Knoxville}{Aug 2022 -- May 2024}{GPA 3.93}
+\job{B.S., Industrial Engineering}{Pontifical Catholic University of Peru}{Mar 2014 -- May 2019}{}
+\vspace{3pt}
+
+%-------------------------------------------------------------------------
+\sect{Awards \& Honors}
+\begin{itemize}
+\item \m{IISE Future Faculty Fellow} (2025--2026), USA
+\item \m{Best Paper Award}, CIE51, 51st Conference on Computers and Industrial Engineering, Sydney, Australia (2024)
+\item \m{Winner, IISE DAIS Student Mobile App Competition}, SmartShots project, Montreal (2024)
+\item \m{HIDA Helmholtz Visiting Researcher} award, Karlsruhe Institute of Technology, Germany (2024)
+\item \m{Holiday Fellowship}, University of Tennessee, Knoxville (2022, 2023, 2024)
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\sect{\ifteaching Publications\else Selected Publications\fi}
+\begin{itemize}[itemsep=1.2pt]
+\item \m{Tupayachi, J.}, Xu, H., \& Yu, X.-Y. (2026). \link{https://arxiv.org/abs/2511.20656}{Context-aware visual prompting: Automating geospatial web dashboards using large language models for decision support}. \textit{International Journal of Applied Earth Observation and Geoinformation} (IF: 8.2).
+\item \m{Tupayachi, J.}, Khan, A. N., \& Li, X. (2026). \link{https://doi.org/10.1016/j.compeleceng.2026.111023}{Scalable decentralized prognostics for industrial systems under data heterogeneity}. \textit{Computers \& Electrical Engineering, 133}, 111023 (IF: 5.5).
+\item Khan, A. N., \m{Tupayachi, J.}, Dabbs, W., Chamberlin, S., Yao, B., \& Li, X. (2026). \link{https://doi.org/10.1038/s41746-026-03100-8}{CliniSense AI for automated clinical skills assessment with real-time feedback}. \textit{npj Digital Medicine} (IF: 18.0).
+\item Wyatt, T. H., Lowe, S., \m{Tupayachi, J.}, \& Li, X. (2026). \link{https://doi.org/10.1177/14604582261419334}{Design and usability testing of SmartSHOTS: A mobile app to reduce vaccine barriers for children 0--24 months}. \textit{Health Informatics Journal, 32}(1) (IF: 2.2).
+\item Xu, H., Sun, Y., \m{Tupayachi, J.}, Omitaomu, O., Zlatanova, S., \& Li, X. (2026). \link{https://doi.org/10.1016/j.cie.2026.112464}{Towards autonomous freight intermodal optimization via generative AI and agentic digital twins}. \textit{Computers \& Industrial Engineering}, 112464 (IF: 7.3).
+\ifteaching
+\item Xu, H., Li, X., \m{Tupayachi, J.}, Lian, J. J., \& Omitaomu, O. A. (2024). \link{https://doi.org/10.1145/3681780.3697252}{Automating bibliometric analysis with sentence transformers and RAG}. \textit{ACM SIGSPATIAL Urban-AI Workshop}, 1--10.
+\fi
+\ifteaching
+\item \m{Tupayachi, J.}, Ferguson, M. M., \& Li, X. (2024). \link{https://doi.org/10.23919/annsim61499.2024.10732085}{A simulation-based real-time deep reinforcement learning approach for fighting wildfires}. \textit{ANNSIM 2024}, 1--12.
+\fi
+\ifteaching
+\item \m{Tupayachi, J.}, Xu, H., Omitaomu, O. A., Camur, M. C., Sharmin, A., \& Li, X. (2024). \link{https://doi.org/10.3390/smartcities7050094}{Towards next-generation urban decision support systems through AI-powered construction of scientific ontology using large language models}. \textit{Smart Cities, 7}(5), 2392--2421 (IF: 6.6).
+\fi
+\ifteaching
+\item Li, X., \m{Tupayachi, J.}, Sharmin, A., \& Martinez Ferguson, M. (2023). Drone-aided delivery methods, challenges, and the future: A methodological review. \textit{Drones, 7}(3), 191 (IF: 5.2).
+\item \m{Tupayachi, J.}, \& Silva, L. (2022). Better efficiency on non-performing loans debt recovery and portfolio valuation using machine learning techniques. \textit{POMS Lima, Peru}.
+\item \textit{Pre-prints:} arXiv:2410.18089, arXiv:2510.09048, SSRN 6409258. \textit{Talks:} IISE 2023/2024, INFORMS 2024, ACM SIGSPATIAL 2024, ANS Annual Meeting 2025.
+\else
+\item \textit{Also:} 2 more journal papers (Smart Cities IF: 6.6, Drones IF: 5.2), 3 conference papers, 3 pre-prints, and talks at IISE, INFORMS, ACM SIGSPATIAL and the ANS Annual Meeting.
+\item More: \url{https://scholar.google.com/citations?user=Kyn6Et8AAAAJ}
+\fi
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\sect{References}
+\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textbf{Xueping Li}, Professor, UTK \ $\cdot$\ xli27@utk.edu &
+\textbf{Xiao-Ying Yu}, Group Leader, ORNL \ $\cdot$\ yuxiaoying@ornl.gov \\
+\textbf{Bill Hicks}, Instructor, UTK \ $\cdot$\ william.hicks@tennessee.edu &
+\textbf{Carla Arbogast}, Director MSIE, UTK \ $\cdot$\ carboga1@utk.edu
+\end{tabularx}
+
+\end{document}

@@ -1,0 +1,75 @@
+{
+  "summary": "Ingeniero de Datos e IA con experiencia en la construcción de pipelines de datos, automatización de reportes y despliegue de flujos de trabajo LLM y RAG para equipos de operaciones. Especialista en Python, SQL, Spark, Airflow y AWS, con capacidad para crear dashboards en Power BI y modelos de aprendizaje automático. Experiencia en la implementación de IA agéntica y automatización de procesos para mejorar la eficiencia operativa. Colaboración efectiva con stakeholders de negocio en entornos ágiles para convertir datos en decisiones estratégicas.",
+  "skills_order": [
+    "Ingeniería de Datos",
+    "IA y Aprendizaje Automático",
+    "LLM y Frameworks Agénticos",
+    "Automatización y Orquestación de Procesos",
+    "Nube e Infraestructura",
+    "Bases de Datos",
+    "Lenguajes",
+    "Analítica Operativa y de Negocio",
+    "Ingeniería Industrial e Investigación de Operaciones",
+    "Web, Móvil y APIs",
+    "Certificaciones"
+  ],
+  "bullets": {
+    "B12": "Lideré la migración de \\m{3 tablas centrales de unas 5,000 variables cada una (unos 18M de clientes)} desde un almacén Oracle heredado a un lakehouse particionado en \\m{AWS (S3, EMR, Hive)} con \\m{cero pérdida de datos}, rediseñando esquemas en modelos dimensionales y reimplementando lógica en \\m{PySpark/Scala}.",
+    "B13": "Ajusté la memoria y núcleos de ejecutores de \\m{Spark} por trabajo, umbrales de broadcast join, poda de particiones y compactación de archivos, eliminando derrames de shuffle por OOM y problemas de archivos pequeños que ralentizaban consultas.",
+    "B14": "Automaticé la resolución de entidades y deduplicación en la base de 18M de clientes, y construí pipelines ETL/ELT programados en \\m{Python, Scala y Shell} sobre UNIX/Linux en ciclos ágiles.",
+    "B17": "Automaticé reportes de KPI integrando \\m{más de 10 fuentes heterogéneas} en pipelines unificados de BigQuery, Looker Studio y \\m{Power BI} que alimentan dashboards ejecutivos con actualización automática para múltiples clientes.",
+    "B21": "Realicé \\m{análisis continuo de las actividades operativas} (cobranzas, facturación, pagos) con Excel, \\m{SQL/T-SQL}, \\m{Power BI} y Tableau, usando dashboards visuales para ofrecer información oportuna a los equipos de operaciones.",
+    "B29": "Desplegué un chatbot de análisis de compensaciones (grafo de conocimiento en Neo4j, embeddings vectoriales, índice de literatura con BERT/sentence-transformers) usado por \\m{más de 20 expertos del dominio y actores del DOE}, acortando la decisión de \\m{horas a minutos} para usuarios no técnicos.",
+    "B2": "Desplegué un flujo \\m{RAG con LangChain/LangGraph} (Qwen y Llama en Ollama, BD vectorial) que ingiere y contrasta más de \\m{200 artículos técnicos}, reduciendo la revisión experta \\m{a menos de 1 hora} por lote con trazabilidad completa de las fuentes.",
+    "B1": "\\textbf{Inspección manual de imágenes automatizada:} Construí un pipeline agéntico multivía con \\m{Vision Transformer} que clasifica microestructura, defectos y fases en más de \\m{1,000 imágenes SEM}, reemplazando días de anotación experta por lote con clasificación reproducible e informes estructurados generados automáticamente.",
+    "B4": "\\textbf{Creación automatizada de dashboards:} Construí un generador de dashboards geoespaciales en lenguaje natural con razonamiento sobre grafos de conocimiento y autovalidación del agente (llama.cpp, LangChain, vLLM), para que usuarios no expertos creen análisis sin apoyo de ingeniería; \\m{registrado como divulgación de PI en ORNL (2026)} y publicado como imagen Docker pública.",
+    "B6": "Me desempeñé como \\m{Ingeniero Líder de IA/Datos} del gemelo digital de carga \\m{DOE ARPA-E RECOIL (\\$3M)}: a cargo del frente de IA/datos en más de \\m{100 nodos intermodales}, automatizando la optimización de rutas, el pronóstico de demanda y el análisis de escenarios mediante un chatbot LLM en producción que redujo el Cycle Time to Action de los actores de \\m{horas a minutos}.",
+    "B16": "Aproveché el conocimiento del negocio y de las estructuras de datos para anticipar problemas, construyendo un motor automático de calidad de datos (perfilado, reglas de validación, detección de deriva, monitoreo y alertas) que detecta incidencias antes de los reportes posteriores.",
+    "B15": "Automaticé CI/CD con Jenkins (compilaciones, pruebas unitarias, despliegue en vivo, rollback, respaldos) para reducir el esfuerzo manual y el riesgo de despliegue."
+  },
+  "bullet_order": {
+    "J3": [
+      "B12",
+      "B13",
+      "B14",
+      "B16",
+      "B15"
+    ],
+    "J4": [
+      "B17",
+      "B18"
+    ],
+    "J5": [
+      "B21",
+      "B19",
+      "B20",
+      "B22",
+      "B23"
+    ],
+    "J1": [
+      "B1",
+      "B2",
+      "B4",
+      "B3",
+      "B5"
+    ],
+    "J2": [
+      "B6",
+      "B7",
+      "B9",
+      "B10",
+      "B11",
+      "B8"
+    ],
+    "J8": [
+      "B29",
+      "B27",
+      "B28",
+      "B30"
+    ]
+  },
+  "gaps": [
+    "Experiencia explícita con Apache Airflow",
+    "Experiencia explícita con AWS Glue o Step Functions (solo se menciona S3, EMR, Hive)"
+  ]
+}

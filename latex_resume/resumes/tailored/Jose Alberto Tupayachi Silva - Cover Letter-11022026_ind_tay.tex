@@ -1,0 +1,47 @@
+% Generic English cover letter (names no employer).
+% tailor.sh replaces the block between BEGIN LETTER and END LETTER with a letter tailored to the job.
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{inter}
+\usepackage[margin=0.9in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\linespread{1.08}
+\urlstyle{same}
+\newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Jose Alberto Tupayachi Silva}\\[3pt]
+  {\footnotesize
+  661-365-5289\sep\link{mailto:jtupayac@vols.utk.edu}{jtupayac@vols.utk.edu}\sep\link{mailto:tupayachisja@ornl.gov}{tupayachisja@ornl.gov}\\[1pt]
+  \link{https://www.linkedin.com/in/jose-tupayachi-582339147}{linkedin.com/in/jose-tupayachi-582339147}\sep\link{https://github.com/jtupayachi}{github.com/jtupayachi}\sep\link{https://jtupayachi.github.io/}{jtupayachi.github.io}}
+\end{center}
+\vspace{-4pt}\rule{\linewidth}{0.5pt}
+
+\today
+
+% BEGIN LETTER
+Dear Hiring Manager,
+
+I am writing to express my strong interest in the Machine Learning Analyst position at your organization. As an Industrial and Systems Engineer and AI Data Engineer, I specialize in automating business processes and developing machine learning models that turn operational data into timely, high-quality decisions.
+
+My experience directly aligns with the requirement to develop and refine machine learning models. At the University of Tennessee, I built a Traffic-Weather Graph Convolutional Network for EV charging-demand forecasting that achieved a Mean Absolute Error of 0.064, which was more than ten times lower than classical baselines. Additionally, I fine-tuned a Swin Transformer at Oak Ridge National Laboratory to quality-screen wind speed and direction data, ensuring data integrity before it fed into atmospheric plume models.
+
+I also bring substantial experience in data analysis and validation. At Indra, I led the migration of three core tables containing approximately 18 million customer records from a legacy Oracle warehouse to an AWS lakehouse with zero data loss. I further developed an automated data-quality engine that includes profiling, validation rules, and drift detection to catch issues before they impact downstream reporting, ensuring the accuracy and reliability of results.
+
+I am confident that my background in operations research, simulation, and machine learning will allow me to contribute effectively to your team. I am skilled at communicating findings to stakeholders and have successfully partnered with Operations and Finance teams to support planning and analysis. I look forward to the opportunity to discuss how my specific experience can support your organization's objectives.
+
+Sincerely,
+
+\vspace{4pt}
+Jose Alberto Tupayachi Silva
+% END LETTER
+
+\end{document}

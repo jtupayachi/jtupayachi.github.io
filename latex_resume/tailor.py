@@ -45,6 +45,36 @@ Return ONLY one JSON object, no prose, with these keys:
 }
 Rewrite at most 12 bullets, only where it clearly helps. Omit keys you do not change."""
 
+SPANISH_NOTE = ("The resume is written in Spanish. The job description may be in English or Spanish. "
+                "Write the summary and every rewritten bullet in Spanish, keep technical terms and tool names "
+                "as they appear, and use the exact Spanish skill row names in \"skills_order\".\n\n")
+
+
+COVER_PROMPT = r"""You write the body of a cover letter for the candidate described by the resume.
+
+Hard rules:
+- Use only facts that appear in the resume. Never add employers, tools, skills, metrics, numbers,
+  dates or responsibilities that the resume does not state. Do not claim the gaps.
+- First person, professional and specific, written in {language}.
+- Exactly 4 paragraphs, 230-330 words in total, plain text (no markdown, no LaTeX, no bullet lists).
+  1) interest in the role and a one-sentence profile, 2) strongest matching experience with the
+  resume's own numbers, 3) second matching experience, 4) fit, communication and a short closing.
+- Mention the employer by name only if the job description clearly states it. If it does not, refer
+  to the organization generically ("{generic_org}"). Never guess a name.
+- Use the position title only if the job description states it, otherwise say "{generic_role}".
+- Use a contact person's name only if the job description names one.
+
+Return ONLY one JSON object, no prose:
+{{"employer": "name or null", "position": "title or null", "contact": "name or null",
+  "paragraphs": ["...", "...", "...", "..."]}}"""
+
+COVER_LANG = {
+    "en": dict(language="English", generic_org="your organization", generic_role="this position",
+               hello="Dear Hiring Manager,", hello_named="Dear {name},", bye="Sincerely,"),
+    "es": dict(language="Spanish", generic_org="su organización", generic_role="esta posición",
+               hello="Estimado equipo de selección:", hello_named="Estimado/a {name}:", bye="Atentamente,"),
+}
+
 
 # ---------------------------------------------------------------- flattening
 TOKEN = re.compile(r"\\(if[a-zA-Z]*|else|fi)(?![a-zA-Z])")
@@ -147,14 +177,14 @@ def parse(body: str):
     units = {"jobs": [], "bullets": {}, "skills": []}
     t = re.search(r"(\{\\normalsize\\bfseries\s*)(.*?)(\}\\\\\[3pt\])", body)
     units["title"] = t.group(2) if t else None
-    s = re.search(r"\\sect\{Summary\}\n(.*?)\n\s*(?:\n|%)", body, re.S)
+    s = re.search(r"\\sect\{(?:Summary|Resumen)\}\n(.*?)\n\s*(?:\n|%)", body, re.S)
     units["summary"] = s.group(1).strip() if s else None
     for m in re.finditer(r"^\\skill\{", body, re.M):
         name, _ = read_group(body, m.end() - 1)
         units["skills"].append(name)
     b = 0
     for name, start, end in sections(body):
-        if name not in ("Experience", "Teaching Experience", "Projects"):
+        if name not in ("Experience", "Teaching Experience", "Projects", "Experiencia", "Proyectos"):
             continue
         chunk = body[start:end]
         for jm in re.finditer(r"\\job\{", chunk):
@@ -183,16 +213,20 @@ def litellm_key() -> str:
     if cfg.exists():
         m = re.search(r"master_key:\s*[\"']?([^\s\"']+)", cfg.read_text())
         if m:
-            return m.group(1)
+            val = m.group(1)
+            # LiteLLM configs may reference an env var as "os.environ/VAR_NAME"
+            if val.startswith("os.environ/"):
+                return os.environ.get(val.split("/", 1)[1], "")
+            return val
     return ""
 
 
-def call_llm(prompt: str, base: str, model: str) -> str:
+def call_llm(prompt: str, base: str, model: str, system: str = SYSTEM_PROMPT) -> str:
     url = base.rstrip("/") + "/v1/chat/completions"
     payload = {
         "model": model,
         "temperature": 0.2,
-        "messages": [{"role": "system", "content": SYSTEM_PROMPT},
+        "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": prompt}],
         "response_format": {"type": "json_object"},
         "max_tokens": int(os.environ.get("TAILOR_MAX_TOKENS", "8000")),
@@ -328,6 +362,73 @@ def apply_edits(body: str, units: dict, edits: dict, report: list):
     return body
 
 
+# ------------------------------------------------------------- cover letter
+def in_text(value, text: str):
+    """Return value if it is a non-empty string that really appears in text, else None."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if len(value) < 2 or value.lower() in ("null", "none", "n/a", "unknown", "desconocido"):
+        return None
+    return value if re.sub(r"\s+", " ", value).lower() in re.sub(r"\s+", " ", text).lower() else None
+
+
+def make_cover_letter(listing: str, jd: str, resume_numbers: set, lang: str, base: str, model: str):
+    """Return (LaTeX letter block, notes). Block is None if the model output cannot be trusted."""
+    cfg = COVER_LANG[lang]
+    system = COVER_PROMPT.format(**{k: cfg[k] for k in ("language", "generic_org", "generic_role")})
+    prompt = (f"JOB DESCRIPTION:\n{jd.strip()}\n\nRESUME:\n{listing}\n\nReturn the JSON object now. /no_think")
+    raw = call_llm(prompt, base, model, system)
+    try:
+        data = parse_json(raw)
+    except (ValueError, json.JSONDecodeError) as e:
+        return None, raw, [f"Cover letter: model did not return valid JSON ({e}); used the generic letter"]
+    notes = []
+    paragraphs = []
+    for k, para in enumerate(data.get("paragraphs") or [], 1):
+        if not isinstance(para, str) or not para.strip():
+            continue
+        text = escape_plain(para)
+        extra = numbers(text) - resume_numbers
+        if extra:
+            notes.append(f"Cover letter paragraph {k}: dropped (new numbers {sorted(extra)})")
+            continue
+        paragraphs.append(text)
+    if len(paragraphs) < 3:
+        return None, raw, notes + ["Cover letter: too few valid paragraphs; used the generic letter"]
+    employer = in_text(data.get("employer"), jd)
+    contact = in_text(data.get("contact"), jd)
+    position = in_text(data.get("position"), jd)
+    if employer:
+        notes.append(f"Cover letter employer: {employer}")
+    else:
+        notes.append("Cover letter employer: not found in the job description, kept it general")
+    if position:
+        notes.append(f"Cover letter position: {position}")
+    hello = cfg["hello_named"].format(name=escape_plain(contact)) if contact else cfg["hello"]
+    block = "\n\n".join([hello, *paragraphs, cfg["bye"], "\\vspace{4pt}\nJose Alberto Tupayachi Silva"])
+    return block, raw, notes
+
+
+def write_cover_letter(block, lang: str, stem: str, work: Path):
+    """Compile the cover letter PDF into resumes/ and return its path."""
+    template = (ROOT / "resumes" / f"Jose_Tupayachi_Cover_Letter_{lang.upper()}.tex").read_text()
+    if block:
+        template = re.sub(r"(% BEGIN LETTER\n).*?(\n% END LETTER)",
+                          lambda m: m.group(1) + block + m.group(2), template, flags=re.S)
+    tex = work / f"{stem}.tex"
+    tex.write_text(template)
+    if not compile_pdf(tex):
+        if not block:
+            sys.exit(f"LaTeX failed for the cover letter; see {tex.with_suffix('.log')}")
+        return write_cover_letter(None, lang, stem, work)  # model text broke LaTeX: use the generic letter
+    for ext in (".aux", ".log", ".out"):
+        tex.with_suffix(ext).unlink(missing_ok=True)
+    pdf = ROOT / "resumes" / f"{stem}.pdf"
+    tex.with_suffix(".pdf").replace(pdf)
+    return pdf
+
+
 # -------------------------------------------------------------------- build
 def compile_pdf(tex_path: Path) -> bool:
     for _ in (1, 2):
@@ -413,7 +514,7 @@ def read_pasted() -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("jd", help="job description file, or - to paste/pipe it")
-    ap.add_argument("kind", choices=["industry", "teaching"])
+    ap.add_argument("kind", choices=["industry", "teaching", "industry-es"])
     ap.add_argument("--src", required=True)
     ap.add_argument("--tag", required=True)
     a = ap.parse_args()
@@ -426,6 +527,7 @@ def main():
     if len(jd.strip()) < 50:
         sys.exit("Job description is empty or too short.")
     teaching = a.kind == "teaching"
+    spanish = a.kind == "industry-es"
     head, body = flatten(Path(a.src).read_text(), teaching)
     units = parse(body)
 
@@ -435,13 +537,13 @@ def main():
     for job in units["jobs"]:
         listing.append(f"{job['id']}: {job['header']}")
         listing += [f"  {b}: {units['bullets'][b]}" for b in job["bullets"]]
-    prompt = (f"Resume version: {a.kind}.\n\nJOB DESCRIPTION:\n{jd.strip()}\n\n"
+    prompt = (f"Resume version: {a.kind}.\n\n" + (SPANISH_NOTE if spanish else "") + f"JOB DESCRIPTION:\n{jd.strip()}\n\n"
               f"RESUME:\n" + "\n".join(listing) + "\n\nReturn the JSON object now. /no_think")
 
     print(f"Tailoring the {a.kind} resume with {model} (this can take a minute) ...", flush=True)
     raw = call_llm(prompt, base, model)
 
-    suffix = "Teaching" if teaching else "ind"
+    suffix = "Teaching" if teaching else "ES" if spanish else "ind"
     work = ROOT / "resumes" / "tailored"
     work.mkdir(parents=True, exist_ok=True)
     (work / f"job_description_{suffix}.txt").write_text(jd.strip() + "\n")
@@ -467,13 +569,21 @@ def main():
     pdf = ROOT / "resumes" / f"{stem}.pdf"
     tex.with_suffix(".pdf").replace(pdf)
 
+    lang = "es" if spanish else "en"
+    print("Writing the cover letter ...", flush=True)
+    block, raw_cl, cl_notes = make_cover_letter("\n".join(listing), jd, numbers(plain(body)), lang, base, model)
+    (work / f"llm_response_cover_{suffix}.txt").write_text(raw_cl)
+    cl_pdf = write_cover_letter(block, lang, f"{NAME} - Cover Letter-{a.tag}_{suffix}_tay", work)
+
     gaps = [str(g) for g in edits.get("gaps") or []]
     lines = [f"# Tailored resume ({a.kind})", "", f"PDF: resumes/{pdf.name} ({pages(pdf)} pages)", "",
              "## Changes", *([f"- {r}" for r in report] or ["- none"]), "",
+             "## Cover letter", f"PDF: resumes/{cl_pdf.name} ({pages(cl_pdf)} pages, {lang.upper()})",
+             *[f"- {n}" for n in cl_notes], "",
              "## Gaps (in the job description, not in your resume; not added)", *([f"- {g}" for g in gaps] or ["- none"])]
     (work / f"report_{suffix}.md").write_text("\n".join(lines) + "\n")
     print("\n" + "\n".join(lines))
-    print(f"\nTailored PDF: {pdf}")
+    print(f"\nTailored PDF: {pdf}\nCover letter: {cl_pdf}")
 
 
 if __name__ == "__main__":

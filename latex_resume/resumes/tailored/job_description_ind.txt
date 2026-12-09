@@ -1,55 +1,25 @@
-Responsibilities:
+Job Summary
 
-Assist in daily facilities and maintenance activities to ensure safe, reliable, and efficient operation of building systems.
+As a Machine Learning Analyst, you will play a crucial role in understanding design specifications and conducting in-depth analyses. Your work will significantly impact the organization's ability to optimize processes and deliver high-quality results on time. You will be responsible for suggesting design modifications based on the analysis, ensuring that our machine learning models are both effective and aligned with business objectives.
 
-Support the use and monitoring of KPIs for facilities and maintenance performance.
+Key Responsibilities
 
-Partner with the third‑party maintenance provider to help maximize equipment uptime and asset reliability.
+1. Analyze Data Sets Using Python and SQL To Identify Patterns and Resolve Issues, Ensuring the Accuracy and Reliability of Results.
 
-Conduct routine inspections of facilities, equipment, utilities, and infrastructure, escalating issues as needed.
+2. Validate Machine Learning Model Outputs and Prepare Comprehensive Reports That Communicate Findings and Insights to Stakeholders.
 
-Assist in scoping, documenting, quoting, and coordinating small facility improvement projects.
+3. Develop And Refine Machine Learning Models Using Tensorflow and Pytorch, Focusing on Enhancing Predictive Accuracy and Performance.
 
-Support project timelines by tracking tasks, communicating status updates, and validating completion.
+4. Conduct Quality Checks Throughout the Machine Learning Process to Ensure Compliance with Defined Standards and to Maintain Data Integrity.
 
-Participate in vendor sourcing, obtaining pricing, and comparing alternatives.
+5. Gather Requirements and Prepare Detailed Methodologies for Analysis, Utilizing Best Practices In Machine Learning and Data Processing.
 
-Compliance & Documentation:
+Skill Requirements
 
-Help ensure compliance with local and state building, fire, and safety codes.
+1. Fundamental Knowledge of Machine Learning Concepts and Algorithms.
 
-Assist in maintaining updated documentation, records, and work order systems.
+2. Basic Understanding of Python for Data Manipulation and Analysis.
 
-Support the use of problem‑solving tools (RCCA, A3, data-driven diagnostics).
+3. Familiarity With SQL For Querying and Managing Data.
 
-Coordinate with internal teams, contractors, and third‑party service providers.
-
-Communicate clearly with supervisors regarding equipment conditions and project status.
-
-Support adherence to purchasing processes and budget guidelines.
-
-Requirements:
-
-Basic knowledge of mechanical, electrical, or industrial systems used in manufacturing environments.
-
-Familiarity with facility operations, maintenance practices, or industrial equipment.
-
-Ability to learn and use digital management tools and maintenance software.
-
-Strong problem‑solving mindset using data, observation, and structured reasoning.
-
-Effective written and verbal communication skills.
-
-Preferred Qualifications:
-
-Associate degree in engineering technology, Facilities Management, Industrial Maintenance, or similar field; or equivalent hands‑on experience.
-
-Experience in manufacturing, maintenance, or facilities support.
-
-Experience with mechanical or electrical building systems.
-
-Familiarity with Microsoft Office 365 and maintenance/work‑order systems.
-
-Experience supporting third‑party vendors or contractors.
-
-Benefits:
+4. Basic Knowledge of TensorFlow and Pytorch Frameworks for Model Development.

@@ -4,7 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT/resumes"
-TAG=11022026
+TAG=12082026
 SRC=Jose_Tupayachi_Resume_$TAG
 NAME="Jose Alberto Tupayachi Silva - Resume-$TAG"
 build() { # $1 = suffix, $2 = preamble
@@ -17,5 +17,20 @@ build() { # $1 = suffix, $2 = preamble
 }
 build ind ""
 build Teaching "\\def\\TEACHING{1}"
+
+# Spanish industry resume, plus a generic cover letter in English and Spanish
+CL="Jose Alberto Tupayachi Silva - Cover Letter-$TAG"
+build_plain() { # $1 = source basename, $2 = output name
+  for _ in 1 2; do
+    pdflatex -interaction=nonstopmode -halt-on-error -jobname="build_x" "$1.tex" >/dev/null \
+      || { echo "LaTeX error while building '$1':"; grep -A3 '^!' build_x.log | head -n 8; rm -f build_x.*; exit 1; }
+  done
+  mv build_x.pdf "$2"
+  rm -f build_x.aux build_x.log build_x.out
+}
+build_plain "Jose_Tupayachi_Resume_ES_$TAG" "$NAME""_ES.pdf"
+build_plain "Jose_Tupayachi_Cover_Letter_EN" "$CL""_EN.pdf"
+build_plain "Jose_Tupayachi_Cover_Letter_ES" "$CL""_ES.pdf"
+
 cp "$NAME""_ind.pdf" "$ROOT/main.pdf"
-echo "Built: resumes/$NAME""_ind.pdf, resumes/$NAME""_Teaching.pdf -> main.pdf"
+echo "Built in resumes/: resumes (ind, Teaching, ES) and cover letters (EN, ES); main.pdf updated"

@@ -3,20 +3,26 @@
 PDF: resumes/Jose Alberto Tupayachi Silva - Resume-11022026_ind_tay.pdf (3 pages)
 
 ## Changes
-- Headline and summary kept as in the master (job title wording kept out)
-- Skills order: Operations & Business Analytics, Industrial Engineering & Operations Research, Process Automation & Orchestration, Data Engineering, Cloud & Infrastructure, Databases, Languages, Web, Mobile & APIs, AI & Machine Learning, LLM & Agentic Frameworks, Certifications
-- B9: Developed decentralized (federated) prognostics for industrial equipment, detecting faults and estimating remaining useful life across distributed assets to maximize equipment uptime and asset reliability.
-- B10: Tracked, analyzed and forecast freight flows, network capacity and EV charging equipment demand across 100+ intermodal nodes and 86 charging stations to plan capacity and support project timelines.
-- B17: Automated KPI reporting by integrating 10+ heterogeneous sources into unified pipelines that feed self-refreshing executive KPI dashboards, supporting the use and monitoring of KPIs for performance.
-- B21: Provided ongoing analysis of operational activities with Excel, SQL/T-SQL, Power BI and Tableau, using visual dashboards to surface timely insights for operations teams and communicate status updates.
-- B23: Coordinated with the Operations Systems and IT teams to identify, escalate and resolve data and system issues, partnering with internal teams and third-party service providers.
-- B26: Coordinated with clinical operations and the IT systems group so technical issues were identified, addressed and resolved in a timely manner, ensuring compliance with safety and operational standards.
-- J5 (Data Analyst | Enel Distribución): bullets reordered B21, B23, B19, B20, B22
-- J7 (IT Intern | Quiron Salud): bullets reordered B26, B25
+- Summary: Industrial & Systems Engineer and AI/Data Engineer specializing in machine learning model development, validation, and data analysis using Python and SQL. Experienced in building data pipelines, conducting quality checks, and generating comprehensive reports to communicate insights to stakeholders. Skilled in applying operations research and simulation to optimize processes and ensure data integrity across energy, finance, and national-lab teams. Proven track record of partnering with business and technical stakeholders to deliver high-quality analytical results and support decision-making.
+- Skills order: AI & Machine Learning, Languages, Databases, Data Engineering, Operations & Business Analytics, Process Automation & Orchestration, Industrial Engineering & Operations Research, LLM & Agentic Frameworks, Cloud & Infrastructure, Web, Mobile & APIs, Certifications
+- B3: Conducted quality checks on wind speed and direction data using a fine-tuned Swin Transformer to ensure data integrity before feeding atmospheric plume models, and built explainable ML (DL, 1D-CNN) for extreme-weather prediction.
+- B16: Built an automated data-quality engine (profiling, validation rules, drift detection, monitoring and alerting) to conduct quality checks throughout the data process, ensuring compliance with defined standards and catching issues before downstream reporting.
+- B18: rejected (length changed too much), kept original
+- B21: Provided ongoing analysis of operational activities (collections, billing, payments) using SQL/T-SQL and Python to identify patterns and resolve issues, ensuring the accuracy and reliability of results for operations teams.
+- B24: Automated the loan-scoring workflow by developing and refining machine learning models for non-performing loan (NPL) recovery and portfolio valuation, enhancing predictive accuracy and reducing manual processing time (presented at POMS Lima, 2022).
+- B28: Developed and validated a Traffic-Weather GCN model on proprietary ChargePoint data (86 stations, 13 months), achieving MAE 0.064, RMSE 0.573, more than 10x lower error than XGBoost, Random Forest, LightGBM and SVM baselines (arXiv:2510.09048).
+- B11: Developed a Traffic-Weather GCN for EV charging-demand forecasting (MAE 0.064, more than 10x lower than classical baselines) and an ontology-guided intermodal routing optimizer to enhance predictive accuracy and performance.
+- J1 (Developer | Oak Ridge National Laboratory): bullets reordered B3, B1, B2, B4, B5
+- J2 (Graduate Research Assistant | University of Tennessee, Knoxville): bullets reordered B11, B9, B10, B6, B7, B8
+- J3 (Data Engineer | Indra): bullets reordered B16, B12, B14, B13, B15
+- J4 (Business Intelligence Analyst | Globokas): bullets reordered B18, B17
+- J5 (Data Analyst | Enel Distribución): bullets reordered B21, B19, B22, B20, B23
+
+## Cover letter
+PDF: resumes/Jose Alberto Tupayachi Silva - Cover Letter-11022026_ind_tay.pdf (1 pages, EN)
+- Cover letter employer: not found in the job description, kept it general
+- Cover letter position: Machine Learning Analyst
 
 ## Gaps (in the job description, not in your resume; not added)
-- Direct hands-on experience with mechanical, electrical, or industrial building systems maintenance
-- Familiarity with local and state building, fire, and safety codes compliance
-- Experience with specific maintenance/work-order software systems
-- Experience scoping, documenting, and quoting small facility improvement projects
-- Associate degree in engineering technology, Facilities Management, or Industrial Maintenance
+- Explicit experience with TensorFlow and PyTorch frameworks (resume lists Vision Transformer, Swin Transformer, GCN, and general ML/DL but does not explicitly name these specific frameworks).
+- Direct experience with 'design specifications' and suggesting 'design modifications' (resume focuses on data analysis, model development, and process automation rather than engineering design modification).
