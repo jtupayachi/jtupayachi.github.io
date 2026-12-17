@@ -1,0 +1,56 @@
+% Standalone single-page references sheet. Built via ../build.sh.
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{inter}
+\usepackage[margin=0.9in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\urlstyle{same}
+\newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\sect}[1]{\vspace{14pt}%
+  {\bfseries\large\textls[60]{\MakeUppercase{#1}}}\\[-6.5pt]
+  \rule{\linewidth}{0.5pt}\par\vspace{10pt}}
+\newcommand{\refentry}[4]{%
+  {\bfseries #1}\\
+  #2\\
+  #3\\
+  \link{mailto:#4}{#4}\par\vspace{14pt}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Jose Alberto Tupayachi Silva}\\[3pt]
+  {\footnotesize
+  661-365-5289\sep\link{mailto:jtupayac@vols.utk.edu}{jtupayac@vols.utk.edu}\sep\link{mailto:tupayachisja@ornl.gov}{tupayachisja@ornl.gov}\\[1pt]
+  \link{https://www.linkedin.com/in/jose-tupayachi-582339147}{linkedin.com/in/jose-tupayachi-582339147}\sep\link{https://github.com/jtupayachi}{github.com/jtupayachi}\sep\link{https://jtupayachi.github.io/}{jtupayachi.github.io}}
+\end{center}
+
+\sect{References}
+
+\refentry{Soham Das}
+  {Assistant Professor, Department of Industrial and Systems Engineering}
+  {University of Tennessee, Knoxville}
+  {sdas43@tennessee.edu}
+
+\refentry{Xiao-Ying Yu}
+  {Group Leader}
+  {Oak Ridge National Laboratory}
+  {yuxiaoying@ornl.gov}
+
+\refentry{Bill Hicks}
+  {Instructor}
+  {University of Tennessee, Knoxville}
+  {william.hicks@tennessee.edu}
+
+\refentry{Carla Arbogast}
+  {Director, Master of Science in Industrial Engineering (MSIE)}
+  {University of Tennessee, Knoxville}
+  {carboga1@utk.edu}
+
+\end{document}

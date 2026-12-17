@@ -1,0 +1,43 @@
+% Generic English teaching cover letter for universities (names no employer).
+% tailor.sh replaces the block between BEGIN LETTER and END LETTER with a letter tailored to the job.
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{inter}
+\usepackage[margin=0.9in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\linespread{1.08}
+\urlstyle{same}
+\newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Jose Alberto Tupayachi Silva}\\[3pt]
+  {\footnotesize
+  661-365-5289\sep\link{mailto:jtupayac@vols.utk.edu}{jtupayac@vols.utk.edu}\sep\link{mailto:tupayachisja@ornl.gov}{tupayachisja@ornl.gov}\\[1pt]
+  \link{https://www.linkedin.com/in/jose-tupayachi-582339147}{linkedin.com/in/jose-tupayachi-582339147}\sep\link{https://github.com/jtupayachi}{github.com/jtupayachi}\sep\link{https://jtupayachi.github.io/}{jtupayachi.github.io}}
+\end{center}
+\vspace{-4pt}\rule{\linewidth}{0.5pt}
+
+\today
+
+% BEGIN LETTER
+Dear Search Committee,
+
+I am a Ph.D. candidate in Industrial Engineering at the University of Tennessee, Knoxville (expected May 2027) and a researcher at Oak Ridge National Laboratory. As a Teaching Assistant at UTK across simulation, reliability engineering, and engineering management, I have led hands-on labs, held office hours, designed exams, and provided written student feedback. I have also delivered a guest lecture on digital twins at the University of Central Florida and a Git workshop at UTK.
+
+My research applies machine learning, optimization, and simulation to transportation, materials science, and healthcare, including AI and RAG systems at ORNL (with an IP disclosure) and serving as Lead AI/Data Engineer on the \$3M DOE ARPA-E RECOIL freight digital twin. Combined with earlier industry data engineering work at Indra, Globokas, and Enel Distribuci\'on, this allows me to bring practical modeling and software workflows into the classroom and student mentoring. Thank you for your time and consideration.
+
+Sincerely,
+
+\vspace{4pt}
+Jose Alberto Tupayachi Silva
+% END LETTER
+
+\end{document}
