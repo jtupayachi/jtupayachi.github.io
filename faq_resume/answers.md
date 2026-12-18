@@ -64,7 +64,7 @@ Q: Describe a specific advanced concept or tool you taught or led a workshop on.
 
 IE406/408 Simulation: Led a hands-on AnyLogic lab for ~25 students connecting discrete-event simulation to deep reinforcement learning — students built a wildfire suppression MDP (state: fire perimeter + resource positions; action: unit dispatch; reward: suppression outcome minus cost), trained a policy gradient agent, and benchmarked it against 2 baseline heuristics (nearest-unit, priority-queue dispatch) on suppression time, resource utilization, and cost per incident; based directly on my own ANNSIM 2024 publication.
 
-IE483 Reliability Engineering: Designed and led a Weibull analysis + FMEA workshop where students applied MLE to fit exponential, Weibull, and lognormal distributions to real industrial sensor failure datasets, estimated Remaining Useful Life (RUL) under varying operating conditions, and computed Risk Priority Numbers (RPNs) through structured FMEA sessions — directly connecting statistical theory to predictive maintenance practice.
+IE483 Reliability Engineering: Designed and led an FMEA workshop where students worked with real industrial sensor failure datasets, estimated Remaining Useful Life (RUL) under varying operating conditions, and computed Risk Priority Numbers (RPNs) through structured FMEA sessions — directly connecting statistical theory to predictive maintenance practice.
 
 
 Project: Globokas - Business Intelligence Analyst
