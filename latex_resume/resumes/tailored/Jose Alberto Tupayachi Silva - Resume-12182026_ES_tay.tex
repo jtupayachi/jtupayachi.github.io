@@ -72,11 +72,11 @@ Ingeniero Industrial y de Sistemas e ingeniero de IA y datos que automatiza proc
 \sect{Experiencia}
 \job{Desarrollador}{Oak Ridge National Laboratory}{Mar 2025 -- Actualidad}{Oak Ridge, TN}
 \begin{itemize}
-\item Desplegué un pipeline de análisis espectral y espacial acelerado por GPU (cuML) que procesa de extremo a extremo los archivos crudos del instrumento IONTOF ToF-SIMS (.itax/.itmx).
-\item Desplegué un flujo \m{RAG con LangChain/LangGraph} (Qwen y Llama en Ollama, BD vectorial) que ingiere y contrasta más de \m{200 artículos técnicos}, reduciendo la revisión experta \m{a menos de 1 hora} por lote con trazabilidad completa de las fuentes.
-\item \textbf{Inspección manual de imágenes automatizada:} Construí un pipeline agéntico multivía con \m{Vision Transformer} que clasifica microestructura, defectos y fases en más de \m{1,000 imágenes SEM}, reemplazando días de anotación experta por lote con clasificación reproducible e informes estructurados generados automáticamente.
-\item \textbf{Creación automatizada de dashboards:} Construí un generador de dashboards geoespaciales en lenguaje natural con razonamiento sobre grafos de conocimiento y autovalidación del agente (llama.cpp, LangChain, vLLM), para que usuarios no expertos creen análisis sin apoyo de ingeniería; \m{registrado como divulgación de PI en ORNL (2026)} y publicado como imagen Docker pública.
-\item \textbf{Control de calidad de datos automatizado:} Ajusté finamente un \m{Swin Transformer} que verifica la calidad de la velocidad y dirección del viento de estaciones meteorológicas distribuidas antes de alimentar modelos de plumas atmosféricas, y construí ML explicable (DL, 1D-CNN) para la predicción de clima extremo.
+\item Desplegué un driver de análisis espectral ToF-SIMS acelerado por GPU (cuML) que procesa de extremo a extremo archivos crudos IONTOF (.itax/.itmx) mediante métodos lineales (PCA) y no lineales (autoencoder), junto con un pipeline Vision Transformer que clasifica microestructura, defectos y fases en más de 1,000 imágenes SEM.
+\item Construí un generador de dashboards geoespaciales en lenguaje natural con razonamiento sobre grafos de conocimiento y autovalidación del agente (llama.cpp, LangChain, vLLM); registrado como divulgación de PI en ORNL (2026) y publicado como imagen Docker pública.
+\item Modelado de dispersión CAPARS: ajusté finamente un Vision Transformer multicanal (Swin) para el aseguramiento de calidad de datos de velocidad y dirección del viento de estaciones meteorológicas distribuidas que alimentan modelos de plumas atmosféricas.
+\item Construí modelos de ML explicable (1D-CNN) para la predicción de eventos climáticos extremos.
+\item Desplegué un flujo RAG con LangChain/LangGraph (Qwen y Llama en Ollama, BD vectorial) para ingestar y contrastar más de 200 artículos técnicos con trazabilidad de fuentes.
 \end{itemize}
 
 \job{Asistente de Investigación de Posgrado}{University of Tennessee, Knoxville}{Ago 2022 -- Actualidad}{Knoxville, TN}

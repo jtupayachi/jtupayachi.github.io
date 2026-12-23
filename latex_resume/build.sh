@@ -4,7 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT/resumes"
-TAG=12142026
+TAG=12182026
 SRC=Jose_Tupayachi_Resume_$TAG
 NAME="Jose Alberto Tupayachi Silva - Resume-$TAG"
 build() { # $1 = suffix, $2 = preamble

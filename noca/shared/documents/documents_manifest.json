@@ -1,0 +1,48 @@
+{
+  "synced_at": "2026-12-23T16:39:30",
+  "latest_tag": "12182026",
+  "documents": {
+    "cover_en": {
+      "tag": "12182026",
+      "tagged_filename": "Jose Alberto Tupayachi Silva - Cover Letter-12182026_EN.pdf",
+      "vm_tagged_path": "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Cover Letter-12182026_EN.pdf",
+      "vm_alias_path": "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Cover_Letter_EN.pdf"
+    },
+    "cover_en_teaching": {
+      "tag": "12182026",
+      "tagged_filename": "Jose Alberto Tupayachi Silva - Cover Letter-12182026_EN_Teaching.pdf",
+      "vm_tagged_path": "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Cover Letter-12182026_EN_Teaching.pdf",
+      "vm_alias_path": "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Cover_Letter_EN_Teaching.pdf"
+    },
+    "cover_es": {
+      "tag": "12182026",
+      "tagged_filename": "Jose Alberto Tupayachi Silva - Cover Letter-12182026_ES.pdf",
+      "vm_tagged_path": "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Cover Letter-12182026_ES.pdf",
+      "vm_alias_path": "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Cover_Letter_ES.pdf"
+    },
+    "references": {
+      "tag": "12182026",
+      "tagged_filename": "Jose Alberto Tupayachi Silva - References-12182026.pdf",
+      "vm_tagged_path": "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - References-12182026.pdf",
+      "vm_alias_path": "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_References.pdf"
+    },
+    "resume_es": {
+      "tag": "12182026",
+      "tagged_filename": "Jose Alberto Tupayachi Silva - Resume-12182026_ES.pdf",
+      "vm_tagged_path": "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Resume-12182026_ES.pdf",
+      "vm_alias_path": "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Resume_ES.pdf"
+    },
+    "resume_ind": {
+      "tag": "12182026",
+      "tagged_filename": "Jose Alberto Tupayachi Silva - Resume-12182026_ind.pdf",
+      "vm_tagged_path": "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Resume-12182026_ind.pdf",
+      "vm_alias_path": "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Resume_ind.pdf"
+    },
+    "resume_teaching": {
+      "tag": "12182026",
+      "tagged_filename": "Jose Alberto Tupayachi Silva - Resume-12182026_Teaching.pdf",
+      "vm_tagged_path": "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Resume-12182026_Teaching.pdf",
+      "vm_alias_path": "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Resume_Teaching.pdf"
+    }
+  }
+}

@@ -86,11 +86,11 @@ Industrial Engineering Ph.D. candidate with a demonstrated commitment to improvi
 \sect{Experience}
 \job{Developer}{Oak Ridge National Laboratory}{Mar 2025 -- Present}{Oak Ridge, TN \ $\cdot$\ DOE Fusion Energy Sciences, EM and NSRD programs}
 \begin{itemize}
-\item Deployed a GPU-accelerated (cuML) spectral and spatial analysis pipeline that processes raw IONTOF ToF-SIMS instrument files (.itax/.itmx) end to end.
-\item Deployed a \m{LangChain/LangGraph RAG} workflow (Qwen and Llama on Ollama, vector DB) that ingests and cross-references \m{200+ technical papers}, cutting expert review \m{to under 1 hour} per batch with full source traceability.
-\item Built a multi-pathway \m{Vision Transformer} agentic pipeline that classifies microstructure, defects and phases across \m{1,000+ SEM images}, replacing days-per-batch expert annotation with reproducible classification and auto-generated structured reports.
-\item Fine-tuned a \m{Swin Transformer} that quality-screens wind speed and direction from distributed weather stations before they feed atmospheric plume models, and built explainable ML (DL, 1D-CNN) for extreme-weather prediction.
-\item Built a natural-language geospatial dashboard generator with knowledge-graph reasoning and agent self-validation (llama.cpp, LangChain, vLLM), so non-experts build analyses without engineering help; \m{filed as an ORNL IP disclosure (2026)} and shipped as a public Docker image.
+\item Deployed a GPU-accelerated (cuML) ToF-SIMS spectral analysis driver that processes raw IONTOF instrument files (.itax/.itmx) end to end using linear (PCA) and nonlinear (autoencoder) methods, plus a Vision Transformer pipeline that classifies microstructure, defects and phases across 1,000+ SEM images.
+\item Built a natural-language geospatial dashboard generator with knowledge-graph reasoning and agent self-validation (llama.cpp, LangChain, vLLM); filed as an ORNL IP disclosure (2026) and released as a public Docker image.
+\item CAPARS dispersion modeling: fine-tuned a multichannel Vision Transformer (Swin) for quality assurance of wind speed and direction data from distributed weather stations feeding atmospheric plume models.
+\item Built explainable ML models (1D-CNN) for forecasting extreme weather events.
+\item Deployed a LangChain/LangGraph RAG workflow (Qwen and Llama via Ollama, vector DB) to ingest and cross-reference 200+ technical papers with source traceability.
 \end{itemize}
 
 \job{Graduate Research Assistant}{University of Tennessee, Knoxville}{Aug 2022 -- Present}{Knoxville, TN\ $\cdot$\ Advisors: Dr.\ Xueping Li (UTK) and Dr.\ Xiao-Ying Yu (ORNL)}

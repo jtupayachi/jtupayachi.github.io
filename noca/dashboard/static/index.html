@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCA Job Applier & HIL Control Center</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121931;
+      --panel-2: #182242;
+      --border: #26335d;
+      --text: #e8ecf8;
+      --muted: #9aa7cc;
+      --accent: #4f8cff;
+      --accent-hover: #3b78f0;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --purple: #a855f7;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    a { color: #7cb0ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 16, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #76b900, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand small {
+      color: var(--muted);
+      font-size: 12px;
+      display: block;
+    }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    button, .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    button:hover, .btn:hover { border-color: #4f6bff; background: #202d57; text-decoration: none; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: #16a34a; border-color: #22c55e; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-warning { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: #dc2626; border-color: #ef4444; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-sm { padding: 4px 9px; font-size: 12px; }
+
+    input, select, textarea {
+      background: #0d1429;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* HIL Banner */
+    .hil-banner {
+      border: 2px solid var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), rgba(18, 25, 49, 0.96));
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.18);
+      display: none;
+    }
+    .hil-banner.active { display: block; animation: pulseBorder 2.2s infinite; }
+    @keyframes pulseBorder {
+      0%, 100% { border-color: #f59e0b; }
+      50% { border-color: #fde047; }
+    }
+    .hil-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hil-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hil-card {
+      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-top: 10px;
+    }
+    .hil-question {
+      white-space: pre-wrap;
+      font-size: 13.5px;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(79, 140, 255, 0.15);
+      border: 1px solid rgba(79, 140, 255, 0.4);
+      color: #bfdbfe;
+      cursor: pointer;
+    }
+    .chip:hover { background: rgba(79, 140, 255, 0.3); }
+    .hil-reply-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hil-reply-row input { flex: 1; min-width: 240px; }
+    .code-box {
+      background: #070b17;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+
+    /* KPI Row */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Main 2-column Workspace */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+    @media (max-width: 1080px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .screen-wrap {
+      position: relative;
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+    }
+    .screen-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+    }
+    .screen-overlay {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(11, 16, 32, 0.82);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .form-row label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Steps & Task panel */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .step-item {
+      background: #0d1429;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .b-green { background: var(--green-bg); color: #4ade80; border: 1px solid rgba(74,222,128,0.35); }
+    .b-amber { background: var(--amber-bg); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); }
+    .b-red { background: var(--red-bg); color: #f87171; border: 1px solid rgba(248,113,113,0.4); }
+    .b-blue { background: rgba(79,140,255,0.16); color: #93c5fd; border: 1px solid rgba(147,197,253,0.35); }
+    .b-gray { background: rgba(148,163,184,0.14); color: #94a3b8; border: 1px solid rgba(148,163,184,0.25); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: #0d1429;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tr:hover td { background: rgba(79, 140, 255, 0.05); }
+
+    /* Toast & Modal */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      display: none;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.86);
+      z-index: 80;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 1200px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <div>
+        <h1>NOCA Job Applier & HIL Control Center</h1>
+        <small id="doc-tag-subtitle">LinkedIn · Indeed · Glassdoor · RippleMatch (Quick Apply + External ATS) · Fresh Local <code>_ind</code>/<code>_Teaching</code>/<code>_ES</code> Uploads</small>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="pill"><span id="dot-op" class="dot"></span> Operator</span>
+      <span class="pill"><span id="dot-vm" class="dot"></span> Ubuntu GUI VM</span>
+      <span class="pill" id="pill-task-state"><span id="dot-task" class="dot"></span> Task: Idle</span>
+      <label class="pill" style="cursor:pointer;">
+        <input type="checkbox" id="chk-sound" checked style="margin:0;" /> Sound Alert on HIL
+      </label>
+      <button onclick="openLoginTabs()" title="Pop open LinkedIn, Indeed, Glassdoor & RippleMatch sign-in tabs on the Ubuntu desktop">Sign-In Tabs (All 4)</button>
+      <a id="btn-novnc" class="btn btn-primary" href="http://localhost:6080/" target="_blank" rel="noopener">Open Live Desktop (:6080)</a>
+      <a class="btn" href="/api/applications/export.csv">Export CSV</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- URGENT HIL / STUCK BANNER -->
+    <section id="hil-banner" class="hil-banner">
+      <div class="hil-header">
+        <div class="hil-title">
+          <span>HUMAN-IN-THE-LOOP (HIL) INTERACTION REQUIRED — AGENT WAITING FOR YOU</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a id="btn-hil-desktop" class="btn btn-warning btn-sm" href="http://localhost:6080/" target="_blank" rel="noopener">Step In on Live Desktop (:6080)</a>
+          <button class="btn-danger btn-sm" onclick="controlTask('stop')">Stop Task</button>
+        </div>
+      </div>
+      <div id="hil-cards-container"></div>
+    </section>
+
+    <!-- KPI CARDS -->
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Total Applications Tracked</div>
+        <div class="kpi-val" id="kpi-total">0</div>
+        <div class="kpi-sub">Logged in <code>applications_tracker.csv</code></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Submitted</div>
+        <div class="kpi-val" id="kpi-submitted" style="color:var(--green);">0</div>
+        <div class="kpi-sub">Completed applications</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ready for Review</div>
+        <div class="kpi-val" id="kpi-review" style="color:#60a5fa;">0</div>
+        <div class="kpi-sub">Paused at final Submit</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Blocked / Needs HIL</div>
+        <div class="kpi-val" id="kpi-blocked" style="color:var(--amber);">0</div>
+        <div class="kpi-sub">Login / 2FA / CAPTCHA / ATS gate</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Quick vs External ATS</div>
+        <div class="kpi-val" id="kpi-split">0 / 0</div>
+        <div class="kpi-sub">Easy/Quick Apply vs Workday/Greenhouse/etc.</div>
+      </div>
+    </section>
+
+    <!-- LIVE WORKSPACE -->
+    <section class="grid-2">
+      <!-- LEFT COLUMN: LIVE DESKTOP + LAUNCH CAMPAIGN -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Live Ubuntu Desktop Preview (Display :1)</h2>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" id="chk-live-screen" checked /> Live Stream (3s)
+              </label>
+              <button class="btn-sm" onclick="refreshScreenshot(true)">Refresh Now</button>
+            </div>
+          </div>
+          <div class="screen-wrap">
+            <img id="live-screen-img" src="/api/screenshot.png" alt="Ubuntu GUI Desktop :1" onclick="openZoomModal()" />
+            <div class="screen-overlay" id="screen-ts">Click image to zoom · Interactive Web Desktop: localhost:6080</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Launch New Job Application Campaign</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-sm" onclick="setPreset('all')">All 4 Pages</button>
+              <button class="btn-sm" onclick="setPreset('linkedin')">LinkedIn</button>
+              <button class="btn-sm" onclick="setPreset('indeed')">Indeed</button>
+              <button class="btn-sm" onclick="setPreset('glassdoor')">Glassdoor</button>
+              <button class="btn-sm" onclick="setPreset('ripplematch')">RippleMatch</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Mode:</label>
+              <select id="cmp-mode" onchange="toggleCampaignMode()">
+                <option value="query">Search & Apply Campaign</option>
+                <option value="url">Single Job Posting URL</option>
+              </select>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label for="cmp-track">Track:</label>
+                <select id="cmp-track" onchange="updateQuotaHint()">
+                  <option value="industry" selected>Industry (_ind + _EN, Spanish _ES on hand)</option>
+                  <option value="auto">Auto (_ind Industry vs _Teaching vs Spanish _ES)</option>
+                  <option value="teaching">Teaching / Faculty (_Teaching + _EN_Teaching)</option>
+                  <option value="spanish">Spanish Industry (_ES Resume + _ES Spanish Cover Letter)</option>
+                </select>
+              </div>
+              <div id="cmp-pages-wrap" style="display:flex; align-items:center; gap:6px;">
+                <label for="cmp-pages">Pages:</label>
+                <select id="cmp-pages" onchange="updateQuotaHint()">
+                  <option value="all" selected>All 4 (LinkedIn + Indeed + Glassdoor + RippleMatch)</option>
+                  <option value="linkedin,indeed">LinkedIn + Indeed</option>
+                  <option value="glassdoor,ripplematch">Glassdoor + RippleMatch</option>
+                  <option value="linkedin">LinkedIn Only</option>
+                  <option value="indeed">Indeed Only</option>
+                  <option value="glassdoor">Glassdoor Only</option>
+                  <option value="ripplematch">RippleMatch Only</option>
+                </select>
+              </div>
+              <div id="cmp-count-wrap" style="display:flex; align-items:center; gap:6px;">
+                <label for="cmp-count">Apps per Page:</label>
+                <input type="number" id="cmp-count" min="1" max="50" value="5" oninput="updateQuotaHint()" style="width:70px;" />
+              </div>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text);">
+                <input type="checkbox" id="cmp-autosubmit" checked /> Auto-Submit
+              </label>
+            </div>
+            <div id="cmp-query-wrap">
+              <textarea id="cmp-query" rows="2" style="width:100%;">Search for 'AI Engineer', 'Machine Learning Engineer', or 'Process Automation Engineer' (Remote or United States, past week)</textarea>
+            </div>
+            <div id="cmp-url-wrap" style="display:none;">
+              <input type="url" id="cmp-url" placeholder="https://www.linkedin.com/jobs/view/... | indeed.com | glassdoor.com | app.ripplematch.com" style="width:100%;" />
+            </div>
+            <div class="form-row" style="justify-content:space-between;">
+              <span id="quota-hint" style="font-size:12px; color:var(--muted);">5 per page × 4 pages (20 total) · Always uploads fresh local PDFs (never saved portal files).</span>
+              <button class="btn-primary" onclick="startCampaign()">Launch NOCA Agent</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: ACTIVE TASK, STUCK/STEER CONSOLE & STEP PLAN -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Agent Execution & Stuck / Steer Controls</h2>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <select id="task-selector" onchange="selectTask(this.value)" style="max-width:220px;"></select>
+            <button class="btn-sm" onclick="openEventsModal()">Events Log</button>
+          </div>
+        </div>
+
+        <div id="task-meta-bar" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; background:#0d1429; padding:10px 12px; border-radius:9px; border:1px solid var(--border);">
+          <div style="font-size:12.5px;">
+            <strong id="tm-id">No task selected</strong>
+            <span id="tm-badge" class="badge b-gray" style="margin-left:6px;">idle</span>
+            <span id="tm-stats" style="color:var(--muted); margin-left:8px;"></span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-sm" id="btn-pause" onclick="controlTask('pause')">Pause</button>
+            <button class="btn-sm btn-success" id="btn-resume" onclick="controlTask('resume')">Resume</button>
+            <button class="btn-sm btn-danger" id="btn-stop" onclick="controlTask('stop')">Stop Execution</button>
+          </div>
+        </div>
+
+        <!-- LIVE NUDGE / UNSTICK BOX -->
+        <div style="background:#0d1429; border:1px solid var(--border); border-radius:9px; padding:11px 12px;">
+          <div style="font-size:12px; font-weight:700; color:#93c5fd; margin-bottom:6px;">
+            Agent Stuck or Needs Course Correction? Inject Live Replan Instruction:
+          </div>
+          <div class="chips">
+            <span class="chip" onclick="fillInject('I just signed into LinkedIn and Indeed on the desktop. Refresh the page and continue applying.')">Signed in — refresh & continue</span>
+            <span class="chip" onclick="fillInject('This external ATS portal is stuck or requires account creation. Close this tab, log as skipped_ats_gate, and move to the next matching job.')">Skip stuck ATS & next job</span>
+            <span class="chip" onclick="fillInject('Use the native GTK file dialog shortcut: press Ctrl+L, type /home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Resume_ind.pdf, and press Enter.')">Use Ctrl+L GTK file upload</span>
+          </div>
+          <div class="hil-reply-row">
+            <input type="text" id="inject-msg" placeholder="Type a live instruction to steer/unstick the agent and trigger replanning..." />
+            <button class="btn-primary btn-sm" onclick="injectCorrection()">Inject & Replan</button>
+          </div>
+        </div>
+
+        <div style="font-size:12.5px; font-weight:700; color:var(--muted);">Planned & Executed Steps</div>
+        <div id="steps-container" class="steps-list">
+          <div style="color:var(--muted); font-size:13px;">No task steps yet.</div>
+        </div>
+
+        <div id="conclusion-box" style="display:none; background:rgba(34,197,94,0.09); border:1px solid rgba(34,197,94,0.35); border-radius:9px; padding:11px 12px; font-size:12.5px; white-space:pre-wrap;"></div>
+
+        <details id="hil-history-details" style="font-size:12.5px;">
+          <summary style="cursor:pointer; color:var(--muted); font-weight:600;">HIL Questions & Interactions History (<span id="hil-hist-count">0</span>)</summary>
+          <div id="hil-history-list" style="margin-top:8px; display:flex; flex-direction:column; gap:8px;"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS TRACKER TABLE -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Applications Tracker (<code>shared/applications/applications_tracker.csv</code>)</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input type="search" id="flt-search" placeholder="Search company, role, location, notes..." oninput="renderApplications()" style="width:250px;" />
+          <select id="flt-platform" onchange="renderApplications()">
+            <option value="">All Platforms</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="indeed">Indeed</option>
+            <option value="glassdoor">Glassdoor</option>
+            <option value="ripplematch">RippleMatch</option>
+            <option value="workday">Workday</option>
+            <option value="greenhouse">Greenhouse</option>
+            <option value="lever">Lever</option>
+          </select>
+          <select id="flt-status" onchange="renderApplications()">
+            <option value="">All Statuses</option>
+            <option value="submitted">Submitted</option>
+            <option value="ready_for_review">Ready for Review</option>
+            <option value="blocked_needs_human">Blocked / Needs HIL</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Platform</th>
+              <th>Type</th>
+              <th>Company</th>
+              <th>Job Title</th>
+              <th>Location</th>
+              <th>Docs Used</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Link / Save</th>
+            </tr>
+          </thead>
+          <tbody id="apps-tbody">
+            <tr><td colspan="10" style="text-align:center; color:var(--muted); padding:24px;">No applications logged yet. Launch a campaign above to start tracking!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- SCREENSHOT ZOOM / EVENTS MODAL -->
+  <div id="modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="modal-title">Preview</strong>
+        <button class="btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    let STATE = null;
+    let lastHilSignature = "";
+
+    // Point noVNC links to the same hostname the browser used to open this dashboard
+    const hostBase = window.location.hostname || "localhost";
+    function updateDesktopLinks(novncPort) {
+      const url = `http://${hostBase}:${novncPort || 6080}/`;
+      document.getElementById("btn-novnc").href = url;
+      document.getElementById("btn-hil-desktop").href = url;
+    }
+    updateDesktopLinks(6080);
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.borderColor = isError ? "var(--red)" : "var(--accent)";
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 4200);
+    }
+
+    function playHilChime() {
+      if (!document.getElementById("chk-sound").checked) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.3);
+        });
+      } catch (_) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function badgeClass(status) {
+      const s = String(status || "").toLowerCase();
+      if (s.includes("complete") || s.includes("succeed") || s.includes("submit")) return "b-green";
+      if (s.includes("await") || s.includes("pending") || s.includes("hil") || s.includes("stall") || s.includes("block")) return "b-amber";
+      if (s.includes("fail") || s.includes("error")) return "b-red";
+      if (s.includes("run") || s.includes("plan") || s.includes("exec") || s.includes("review")) return "b-blue";
+      return "b-gray";
+    }
+
+    async function apiPost(url, payload) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload || {})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    async function fetchOverview() {
+      try {
+        const res = await fetch("/api/overview");
+        if (!res.ok) return;
+        STATE = await res.json();
+        renderAll();
+      } catch (e) {
+        console.warn("poll error:", e);
+      }
+    }
+
+    function renderAll() {
+      if (!STATE) return;
+      if (STATE.config && STATE.config.novnc_port) {
+        updateDesktopLinks(STATE.config.novnc_port);
+      }
+      if (STATE.config && STATE.config.latest_doc_tag) {
+        document.getElementById("doc-tag-subtitle").innerHTML =
+          `LinkedIn · Indeed · Glassdoor · RippleMatch · Tag <code>${escapeHtml(STATE.config.latest_doc_tag)}</code> (Fresh Local <code>_ind</code> / <code>_Teaching</code> / Spanish <code>_ES</code> Uploads)`;
+      }
+
+      // Header health dots
+      document.getElementById("dot-op").className = "dot " + (STATE.system?.operator_up ? "ok" : "err");
+      document.getElementById("dot-vm").className = "dot " + (STATE.system?.vm_up ? "ok" : "err");
+
+      const ft = STATE.focus_task;
+      const dotTask = document.getElementById("dot-task");
+      const pillTask = document.getElementById("pill-task-state");
+      if (ft) {
+        const stLabel = ft.is_awaiting_hil ? "HIL Needed!" : (ft.is_stalled ? "Stalled?" : (ft.status || ft.state || "idle"));
+        const dotCls = (ft.is_awaiting_hil || ft.is_stalled) ? "warn" : (ft.is_running ? "ok" : "");
+        pillTask.innerHTML = `<span id="dot-task" class="dot ${dotCls}"></span> Task: ${escapeHtml(stLabel)}`;
+      }
+
+      // KPIs
+      const st = STATE.application_stats || {};
+      document.getElementById("kpi-total").textContent = st.total ?? 0;
+      document.getElementById("kpi-submitted").textContent = st.submitted ?? 0;
+      document.getElementById("kpi-review").textContent = st.ready_for_review ?? 0;
+      document.getElementById("kpi-blocked").textContent = st.blocked_needs_human ?? 0;
+      document.getElementById("kpi-split").textContent = `${st.quick_apply ?? 0} / ${st.external_apply ?? 0}`;
+
+      renderHilBanner();
+      renderTaskPanel();
+      if (!document.activeElement || !document.activeElement.closest("#apps-tbody")) {
+        renderApplications();
+      }
+    }
+
+    function renderHilBanner() {
+      const alerts = STATE.hil_alerts || [];
+      const banner = document.getElementById("hil-banner");
+      const container = document.getElementById("hil-cards-container");
+
+      if (!alerts.length) {
+        banner.classList.remove("active");
+        document.title = "NOCA Job Applier & HIL Control Center";
+        lastHilSignature = "";
+        return;
+      }
+
+      banner.classList.add("active");
+      document.title = `[! ${alerts.length} HIL NEEDED] NOCA Job Applier`;
+      const sig = alerts.map(a => `${a.task_id}:${a.request_id}`).join("|");
+      if (sig === lastHilSignature) {
+        // Avoid wiping text the user is currently typing in the HIL reply input!
+        return;
+      }
+      if (lastHilSignature !== sig) {
+        playHilChime();
+      }
+      lastHilSignature = sig;
+
+      container.innerHTML = alerts.map((a, idx) => {
+        const isStalled = a.kind === "stalled";
+        const approvalsHtml = (a.approvals || []).length
+          ? `<div class="code-box">${escapeHtml(JSON.stringify(a.approvals, null, 2))}</div>
+             <div style="display:flex; gap:8px; margin-bottom:10px;">
+               <button class="btn-success btn-sm" onclick="respondDecision('${escapeHtml(a.task_id)}', '${escapeHtml(a.request_id)}', 'approve')">Approve Tool Call</button>
+               <button class="btn-danger btn-sm" onclick="respondDecision('${escapeHtml(a.task_id)}', '${escapeHtml(a.request_id)}', 'deny')">Deny Tool Call</button>
+             </div>`
+          : "";
+
+        if (isStalled) {
+          return `
+            <div class="hil-card">
+              <div style="font-size:12px; color:#fde68a; font-weight:700; margin-bottom:6px;">
+                STALL WARNING · Task <code>${escapeHtml(a.task_id)}</code>
+              </div>
+              <div class="hil-question">${escapeHtml(a.question)}</div>
+              <div class="hil-reply-row">
+                <input type="text" id="hil-input-${idx}" placeholder="Send steering instruction to replan immediately..." />
+                <button class="btn-warning" onclick="sendStallInject('${escapeHtml(a.task_id)}', ${idx})">Inject & Replan</button>
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="hil-card">
+            <div style="font-size:12px; color:#fde68a; font-weight:700; margin-bottom:6px;">
+              Task <code>${escapeHtml(a.task_id)}</code> · Request <code>${escapeHtml(a.request_id)}</code>
+            </div>
+            <div class="hil-question">${escapeHtml(a.question || "Agent is requesting human input or approval.")}</div>
+            ${approvalsHtml}
+            <div class="chips">
+              <span class="chip" onclick="setHilReply(${idx}, 'I have signed into LinkedIn and Indeed on the desktop. Please refresh and continue.')">Signed in on desktop — continue</span>
+              <span class="chip" onclick="setHilReply(${idx}, 'Verification/CAPTCHA completed on the desktop — please continue.')">Completed CAPTCHA/2FA — continue</span>
+              <span class="chip" onclick="setHilReply(${idx}, 'Confirmed: submit this application now and proceed to the next match.')">Approve & Submit application</span>
+              <span class="chip" onclick="setHilReply(${idx}, 'Go directly to the company public careers/ATS portal and complete the application there.')">Use direct public ATS portal</span>
+              <span class="chip" onclick="setHilReply(${idx}, 'Skip this job posting, log it in applications_tracker.csv as skipped_hil, and move to the next job.')">Skip this job & continue</span>
+            </div>
+            <div class="hil-reply-row">
+              <input type="text" id="hil-input-${idx}" placeholder="Type your answer or instructions for the agent..." onkeydown="if(event.key==='Enter') sendHilReply('${escapeHtml(a.task_id)}', '${escapeHtml(a.request_id)}', ${idx})" />
+              <button class="btn-primary" onclick="sendHilReply('${escapeHtml(a.task_id)}', '${escapeHtml(a.request_id)}', ${idx})">Send Response & Resume Agent</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderTaskPanel() {
+      const sel = document.getElementById("task-selector");
+      const tasks = STATE.tasks || [];
+      const ft = STATE.focus_task;
+      const currentId = ft?.task_id || "";
+
+      const optsHtml = tasks.map(t => {
+        const selected = t.task_id === currentId ? "selected" : "";
+        return `<option value="${escapeHtml(t.task_id)}" ${selected}>${escapeHtml(t.task_id)} (${escapeHtml(t.status || t.state)})</option>`;
+      }).join("");
+      if (sel.innerHTML !== optsHtml) {
+        sel.innerHTML = optsHtml || `<option value="">No tasks yet</option>`;
+      }
+
+      if (!ft) return;
+      document.getElementById("tm-id").textContent = ft.task_id;
+      const badge = document.getElementById("tm-badge");
+      badge.textContent = ft.status || ft.state || "unknown";
+      badge.className = "badge " + badgeClass(ft.status || ft.state);
+      document.getElementById("tm-stats").textContent =
+        `rev ${ft.revision} · ${ft.used_requests} LLM calls · last update ${ft.seconds_since_last_revision}s ago`;
+
+      const stepsEl = document.getElementById("steps-container");
+      const steps = ft.merged_steps || [];
+      if (!steps.length) {
+        stepsEl.innerHTML = `<div style="color:var(--muted); font-size:13px;">Task is initializing / planning steps...</div>`;
+      } else {
+        stepsEl.innerHTML = steps.map(s => `
+          <div class="step-item">
+            <div class="step-top">
+              <span><code>${escapeHtml(s.id)}</code> ${s.profile ? `<small style="color:var(--muted); font-weight:500;">(${escapeHtml(s.profile)})</small>` : ""}</span>
+              <span class="badge ${badgeClass(s.status)}">${escapeHtml(s.status)}</span>
+            </div>
+            ${s.description ? `<div style="color:#cbd5e1;">${escapeHtml(s.description)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      const cbox = document.getElementById("conclusion-box");
+      if (ft.conclusion) {
+        cbox.style.display = "block";
+        cbox.textContent = "Result / Conclusion: " + ft.conclusion;
+      } else {
+        cbox.style.display = "none";
+      }
+
+      const hist = STATE.hil_history || [];
+      document.getElementById("hil-hist-count").textContent = hist.length;
+      document.getElementById("hil-history-list").innerHTML = hist.map(h => `
+        <div style="background:#0d1429; border:1px solid var(--border); border-radius:8px; padding:9px 11px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <code>${escapeHtml(h.request_id)}</code>
+            <span class="badge ${badgeClass(h.status)}">${escapeHtml(h.status)}</span>
+          </div>
+          <div style="white-space:pre-wrap; color:#e2e8f0;">${escapeHtml(h.question)}</div>
+          ${h.response ? `<div style="margin-top:6px; color:#86efac;"><strong>Your reply:</strong> ${escapeHtml(JSON.stringify(h.response))}</div>` : ""}
+        </div>
+      `).join("") || `<div style="color:var(--muted);">No HIL requests on this task.</div>`;
+    }
+
+    function renderApplications() {
+      if (!STATE) return;
+      const rows = STATE.applications || [];
+      const q = document.getElementById("flt-search").value.trim().toLowerCase();
+      const plat = document.getElementById("flt-platform").value.toLowerCase();
+      const stat = document.getElementById("flt-status").value.toLowerCase();
+
+      const filtered = rows.filter(r => {
+        if (plat && !`${r.platform} ${r.apply_type} ${r.job_url}`.toLowerCase().includes(plat)) return false;
+        if (stat) {
+          const st = r.status.toLowerCase();
+          if (stat === "submitted" && !(st.includes("submit") || st === "applied")) return false;
+          if (stat === "ready_for_review" && !(st.includes("review") || st.includes("prepare") || st.includes("pending"))) return false;
+          if (stat === "blocked_needs_human" && !(st.includes("block") || st.includes("human") || st.includes("hil") || st.includes("login") || st.includes("captcha"))) return false;
+        }
+        if (q) {
+          const hay = `${r.company} ${r.job_title} ${r.location} ${r.platform} ${r.notes} ${r.status}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById("apps-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:24px;">No matching applications found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const idx = r._row_index;
+        const resLower = (r.resume_used || "").toLowerCase();
+        const covLower = (r.cover_letter_used || "").toLowerCase();
+        const hasInd = !r.resume_used ? "-" : (resLower.includes("teach") ? "_Teaching PDF" : (resLower.includes("_es") ? "_ES PDF" : "_ind PDF"));
+        const hasEn = !r.cover_letter_used ? "-" : (covLower.includes("teach") ? "EN_Teaching PDF" : (covLower.includes("_es") ? "ES PDF" : "EN PDF"));
+        const urlBtn = r.job_url && r.job_url.startsWith("http")
+          ? `<a class="btn btn-sm" href="${escapeHtml(r.job_url)}" target="_blank" rel="noopener">Job Link</a>`
+          : "";
+        return `
+          <tr>
+            <td style="white-space:nowrap; font-size:12px; color:var(--muted);">${escapeHtml(r.timestamp)}</td>
+            <td><strong>${escapeHtml(r.platform)}</strong></td>
+            <td><span class="badge b-blue">${escapeHtml(r.apply_type || "apply")}</span></td>
+            <td><strong>${escapeHtml(r.company)}</strong></td>
+            <td>${escapeHtml(r.job_title)}</td>
+            <td>${escapeHtml(r.location)}</td>
+            <td style="white-space:nowrap; font-size:12px;"><code>${escapeHtml(hasInd)}</code> · <code>${escapeHtml(hasEn)}</code></td>
+            <td>
+              <select id="app-st-${idx}" style="padding:4px 7px; font-size:12px;">
+                ${["submitted", "ready_for_review", "blocked_needs_human", "skipped"].map(opt =>
+                  `<option value="${opt}" ${r.status === opt ? "selected" : ""}>${opt}</option>`
+                ).join("")}
+                ${!["submitted", "ready_for_review", "blocked_needs_human", "skipped"].includes(r.status) && r.status
+                  ? `<option value="${escapeHtml(r.status)}" selected>${escapeHtml(r.status)}</option>` : ""}
+              </select>
+            </td>
+            <td><input type="text" id="app-nt-${idx}" value="${escapeHtml(r.notes)}" style="width:180px; padding:4px 7px; font-size:12px;" /></td>
+            <td style="white-space:nowrap; display:flex; gap:5px;">
+              ${urlBtn}
+              <button class="btn-sm" onclick="saveAppRow(${idx})">Save</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function saveAppRow(rowIndex) {
+      try {
+        const status = document.getElementById(`app-st-${rowIndex}`).value;
+        const notes = document.getElementById(`app-nt-${rowIndex}`).value;
+        await apiPost("/api/applications/update", { row_index: rowIndex, status, notes });
+        showToast("Saved application row!");
+        fetchOverview();
+      } catch (e) {
+        showToast("Save failed: " + e.message, true);
+      }
+    }
+
+    function setHilReply(idx, text) {
+      const el = document.getElementById(`hil-input-${idx}`);
+      if (el) { el.value = text; el.focus(); }
+    }
+
+    async function sendHilReply(taskId, requestId, idx) {
+      const el = document.getElementById(`hil-input-${idx}`);
+      const message = (el?.value || "").trim();
+      if (!message) { showToast("Enter a response message first.", true); return; }
+      try {
+        showToast("Sending HIL response to agent...");
+        await apiPost("/api/hil/respond", { task_id: taskId, request_id: requestId, message });
+        lastHilSignature = "";
+        showToast("Response sent! Agent is resuming.");
+        setTimeout(fetchOverview, 1000);
+      } catch (e) {
+        showToast("HIL response failed: " + e.message, true);
+      }
+    }
+
+    async function respondDecision(taskId, requestId, decision) {
+      try {
+        await apiPost("/api/hil/respond", { task_id: taskId, request_id: requestId, decision });
+        lastHilSignature = "";
+        showToast(`Tool call ${decision}d!`);
+        setTimeout(fetchOverview, 1000);
+      } catch (e) {
+        showToast("Approval failed: " + e.message, true);
+      }
+    }
+
+    async function sendStallInject(taskId, idx) {
+      const msg = (document.getElementById(`hil-input-${idx}`)?.value || "").trim();
+      if (!msg) { showToast("Enter a steering instruction first.", true); return; }
+      try {
+        await apiPost("/api/task/inject", { task_id: taskId, message: msg });
+        showToast("Injected steering instruction & triggered replan!");
+        setTimeout(fetchOverview, 1200);
+      } catch (e) {
+        showToast("Inject failed: " + e.message, true);
+      }
+    }
+
+    function fillInject(text) {
+      const el = document.getElementById("inject-msg");
+      el.value = text;
+      el.focus();
+    }
+
+    async function injectCorrection() {
+      const tid = STATE?.focus_task?.task_id;
+      const msg = document.getElementById("inject-msg").value.trim();
+      if (!tid) { showToast("No task selected.", true); return; }
+      if (!msg) { showToast("Enter an instruction to inject.", true); return; }
+      try {
+        showToast("Injecting instruction & replanning...");
+        await apiPost("/api/task/inject", { task_id: tid, message: msg });
+        document.getElementById("inject-msg").value = "";
+        showToast("Instruction injected!");
+        setTimeout(fetchOverview, 1200);
+      } catch (e) {
+        showToast("Inject failed: " + e.message, true);
+      }
+    }
+
+    async function controlTask(action) {
+      const tid = STATE?.focus_task?.task_id;
+      if (!tid) { showToast("No task selected.", true); return; }
+      try {
+        showToast(`Sending '${action}' to ${tid}...`);
+        await apiPost("/api/task/control", { action, task_id: tid });
+        showToast(`Task ${action} succeeded.`);
+        setTimeout(fetchOverview, 1000);
+      } catch (e) {
+        showToast(`Action '${action}' failed: ` + e.message, true);
+      }
+    }
+
+    async function openLoginTabs() {
+      try {
+        showToast("Opening LinkedIn, Indeed, Glassdoor & RippleMatch login tabs on Ubuntu desktop...");
+        await apiPost("/api/task/control", { action: "open_login" });
+        showToast("All 4 login tabs opened! Sign in via Live Web Desktop (:6080).");
+        setTimeout(() => refreshScreenshot(true), 1200);
+      } catch (e) {
+        showToast("Failed to open tabs: " + e.message, true);
+      }
+    }
+
+    async function selectTask(taskId) {
+      if (!taskId) return;
+      await apiPost("/api/select-task", { task_id: taskId });
+      setTimeout(fetchOverview, 600);
+    }
+
+    function toggleCampaignMode() {
+      const isUrl = document.getElementById("cmp-mode").value === "url";
+      document.getElementById("cmp-query-wrap").style.display = isUrl ? "none" : "block";
+      document.getElementById("cmp-pages-wrap").style.display = isUrl ? "none" : "flex";
+      document.getElementById("cmp-count-wrap").style.display = isUrl ? "none" : "flex";
+      document.getElementById("cmp-url-wrap").style.display = isUrl ? "block" : "none";
+      updateQuotaHint();
+    }
+
+    function updateQuotaHint() {
+      const isUrl = document.getElementById("cmp-mode").value === "url";
+      const hint = document.getElementById("quota-hint");
+      const tag = STATE?.config?.latest_doc_tag || "12182026";
+      const track = document.getElementById("cmp-track").value;
+      const trackLabel = track === "teaching" ? "_Teaching + _EN_Teaching"
+        : track === "spanish" ? "Spanish _ES Resume + _ES Spanish Cover Letter"
+        : track === "auto" ? "Auto (_ind Industry / _Teaching / Spanish _ES)"
+        : "Industry _ind + _EN (Spanish _ES on hand)";
+      if (isUrl) {
+        hint.innerHTML = `Single URL · Fresh local upload: <code>${escapeHtml(trackLabel)}</code> (tag <code>${escapeHtml(tag)}</code>).`;
+        return;
+      }
+      const pagesVal = document.getElementById("cmp-pages").value;
+      const n = parseInt(document.getElementById("cmp-count").value || "5", 10);
+      const labelMap = { linkedin: "LinkedIn", indeed: "Indeed", glassdoor: "Glassdoor", ripplematch: "RippleMatch" };
+      const keys = pagesVal === "all"
+        ? ["linkedin", "indeed", "glassdoor", "ripplematch"]
+        : pagesVal.split(",").map(s => s.trim()).filter(Boolean);
+      const breakdown = keys.map(k => `${n} ${labelMap[k] || k}`).join(" + ");
+      hint.innerHTML = `<strong>${escapeHtml(breakdown)} (${n * keys.length} total)</strong> · Fresh upload: <code>${escapeHtml(trackLabel)}</code> (tag <code>${escapeHtml(tag)}</code>).`;
+    }
+
+    function setPreset(which) {
+      document.getElementById("cmp-mode").value = "query";
+      const q = document.getElementById("cmp-query");
+      const p = document.getElementById("cmp-pages");
+      if (which === "linkedin") {
+        p.value = "linkedin";
+        q.value = "Search LinkedIn Jobs for 'AI Engineer' or 'Machine Learning Engineer' (Remote or United States, past week)";
+      } else if (which === "indeed") {
+        p.value = "indeed";
+        q.value = "Search Indeed for 'AI Engineer' or 'Data & ML Engineer' (Remote or United States, posted last 7 days)";
+      } else if (which === "glassdoor") {
+        p.value = "glassdoor";
+        q.value = "Search Glassdoor Jobs for 'AI Engineer' or 'Machine Learning Engineer' (Remote or United States, past week)";
+      } else if (which === "ripplematch") {
+        p.value = "ripplematch";
+        q.value = "Search RippleMatch for 'AI Engineer', 'Machine Learning Engineer', or 'Data Engineer' roles matching my profile";
+      } else {
+        p.value = "all";
+        q.value = "Search for 'AI Engineer', 'Machine Learning Engineer', or 'Process Automation Engineer' (Remote or United States, past week)";
+      }
+      toggleCampaignMode();
+    }
+
+    async function startCampaign() {
+      const mode = document.getElementById("cmp-mode").value;
+      const pages = document.getElementById("cmp-pages").value;
+      const track = document.getElementById("cmp-track").value;
+      const query = document.getElementById("cmp-query").value.trim();
+      const url = document.getElementById("cmp-url").value.trim();
+      const count = parseInt(document.getElementById("cmp-count").value || "5", 10);
+      const auto_submit = document.getElementById("cmp-autosubmit").checked;
+      try {
+        showToast("Syncing latest dated _ind/_Teaching/_ES documents and launching NOCA task...");
+        const res = await apiPost("/api/campaign/start", { mode, pages, track, query, url, count, auto_submit });
+        showToast(`Launched task ${res.task_id} (track=${track}, tag=${res.latest_tag || "latest"})!`);
+        setTimeout(fetchOverview, 1200);
+      } catch (e) {
+        showToast("Launch failed: " + e.message, true);
+      }
+    }
+
+    function refreshScreenshot(force = false) {
+      const img = document.getElementById("live-screen-img");
+      img.src = `/api/screenshot.png?t=${Date.now()}${force ? "&force=1" : ""}`;
+      document.getElementById("screen-ts").textContent =
+        `Updated ${new Date().toLocaleTimeString()} · Click image to zoom · Interactive Web Desktop: localhost:6080`;
+    }
+
+    function openZoomModal() {
+      document.getElementById("modal-title").textContent = "Live Ubuntu Desktop (:1) — Full Resolution";
+      document.getElementById("modal-content").innerHTML =
+        `<img src="/api/screenshot.png?force=1&t=${Date.now()}" style="width:100%; border-radius:8px;" />`;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    async function openEventsModal() {
+      const tid = STATE?.focus_task?.task_id;
+      if (!tid) return;
+      document.getElementById("modal-title").textContent = `Recent Agent Events — ${tid}`;
+      document.getElementById("modal-content").innerHTML = `<div style="color:var(--muted);">Loading events...</div>`;
+      document.getElementById("modal").classList.add("open");
+      try {
+        const res = await fetch(`/api/task/${encodeURIComponent(tid)}/events`);
+        const data = await res.json();
+        document.getElementById("modal-content").innerHTML =
+          `<pre class="code-box" style="max-height:70vh; overflow:auto;">${escapeHtml(JSON.stringify(data.events || data, null, 2))}</pre>`;
+      } catch (e) {
+        document.getElementById("modal-content").innerHTML = `<div style="color:var(--red);">${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    fetchOverview();
+    setInterval(fetchOverview, 3000);
+    setInterval(() => {
+      if (document.getElementById("chk-live-screen").checked && !document.hidden) {
+        refreshScreenshot(false);
+      }
+    }, 3500);
+  </script>
+</body>
+</html>

@@ -70,12 +70,12 @@ Industrial \& Systems Engineer working on AI, data pipelines, forecasting and ML
 
 %-------------------------------------------------------------------------
 \sect{Technical Skills}
-\ifteaching\else\skill{Process Automation \& Orchestration}{End-to-end workflow automation, agentic LLM workflows (LangGraph, tool calling), Airflow, Prefect, Databricks Workflows, Jenkins CI/CD, Python and Bash/Shell scripting, REST/GraphQL and Salesforce API integrations, automated data-quality checks, monitoring and alerting, document and report generation, desktop automation (PyQt), batch parallelization (Slurm, GNU Parallel)}
+\ifteaching\else\skill{Process Automation \& Orchestration}{End-to-end workflow automation, agentic LLM workflows (LangGraph, NVIDIA NOCA, tool calling), Airflow, Prefect, Databricks Workflows, Jenkins CI/CD, Python and Bash/Shell scripting, REST/GraphQL and Salesforce API integrations, automated data-quality checks, monitoring and alerting, document and report generation, desktop automation (NVIDIA NOCA, PyQt), batch parallelization (Slurm, GNU Parallel)}
 \fi
 \skill{Operations \& Business Analytics}{Excel (pivot tables, Power Query, lookups, financial models), SQL, Power BI, Tableau, Looker Studio, standardized and ad hoc reporting, operational dashboards, demand and capacity forecasting, financial and productivity modeling, data-gathering and reporting procedures}
 \skill{Industrial Engineering \& Operations Research}{Linear, integer, network-flow and stochastic programming (Gurobi, CPLEX), discrete-event simulation (AnyLogic), reliability engineering (FMEA, remaining-useful-life prognostics), condition monitoring and fault detection, supply chain and intermodal logistics, network analysis (NetworkX), engineering economic analysis, usability testing, Agile/Scrum, requirements gathering}
 \skill{AI \& Machine Learning}{Machine learning engineering, deep learning, LLMs, RAG, agentic AI workflows, CNNs, 1D-CNN, Vision Transformers (ViT, Swin), Graph Neural Networks, TensorFlow, PyTorch, statistical and predictive modeling, clustering, regression, tree-based and boosting models (Random Forest, LightGBM, XGBoost), model tuning and calibration, explainable AI}
-\skill{LLM \& Agentic Frameworks}{LangChain, LangGraph, LiteLLM, vLLM, Ollama, llama.cpp, QLoRA fine-tuning, BERT and sentence transformers, vector databases, knowledge graphs (Neo4j), ontology-guided reasoning}
+\skill{LLM \& Agentic Frameworks}{LangChain, LangGraph, NVIDIA NOCA (Open Computer Agent), LiteLLM, vLLM, Ollama, llama.cpp, QLoRA fine-tuning, BERT and sentence transformers, vector databases, knowledge graphs (Neo4j), ontology-guided reasoning}
 \skill{Data Engineering}{Apache Spark (Scala/PySpark), Hadoop/MapReduce, Hive, Kafka, ETL/ELT, batch and real-time streaming, Delta Lake, Databricks Workflows, Unity Catalog, dbt, Airflow, Prefect, data modeling, entity resolution, data quality, anomaly detection, Snowflake, Amazon Redshift, dimensional modeling, performance optimization}
 \skill{Cloud \& Infrastructure}{AWS (S3, EMR, Redshift, SageMaker, ECS), Microsoft Azure, Google Cloud (BigQuery), Docker, Kubernetes, UNIX/Linux, KVM, Slurm and GNU Parallel (HPC), CI/CD, Jenkins, Git, GitLab}
 \skill{Databases}{PostgreSQL, MySQL, SQL Server, MongoDB, Cassandra, Neo4j}
@@ -88,10 +88,11 @@ Industrial \& Systems Engineer working on AI, data pipelines, forecasting and ML
 \sect{Experience}
 \job{Developer}{Oak Ridge National Laboratory}{Mar 2025 -- Present}{Oak Ridge, TN \ifteaching\ $\cdot$\ DOE Fusion Energy Sciences, EM and NSRD programs\fi}
 \begin{itemize}
-\item Deployed a GPU-accelerated (cuML) ToF-SIMS spectral analysis driver that processes raw IONTOF instrument files (.itax/.itmx) end to end using linear (PCA) and nonlinear (autoencoder) methods.
-\item Deployed a LangChain/LangGraph RAG workflow (Qwen and Llama via Ollama, vector DB) to ingest and cross-reference 200+ technical papers with source traceability.
-\item Fine-tuned a Swin Transformer to screen wind speed and direction data from distributed weather stations for atmospheric plume models, and built explainable 1D-CNN models for extreme-weather forecasting.
+\item Deployed a GPU-accelerated (cuML) ToF-SIMS spectral analysis driver that processes raw IONTOF instrument files (.itax/.itmx) end to end using linear (PCA) and nonlinear (autoencoder) methods, plus a Vision Transformer pipeline that classifies microstructure, defects and phases across 1,000+ SEM images.
 \item Built a natural-language geospatial dashboard generator with knowledge-graph reasoning and agent self-validation (llama.cpp, LangChain, vLLM); filed as an ORNL IP disclosure (2026) and released as a public Docker image.
+\item CAPARS dispersion modeling: fine-tuned a multichannel Vision Transformer (Swin) for quality assurance of wind speed and direction data from distributed weather stations feeding atmospheric plume models.
+\item Built explainable ML models (1D-CNN) for forecasting extreme weather events.
+\item Deployed a LangChain/LangGraph RAG workflow (Qwen and Llama via Ollama, vector DB) to ingest and cross-reference 200+ technical papers with source traceability.
 \end{itemize}
 
 \job{Graduate Research Assistant}{University of Tennessee, Knoxville}{Aug 2022 -- Present}{Knoxville, TN\ifteaching \ $\cdot$\ Advisors: Dr.\ Xueping Li (UTK) and Dr.\ Xiao-Ying Yu (ORNL)\fi}

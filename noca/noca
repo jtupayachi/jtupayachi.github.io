@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+TTY_FLAG="-i"
+if [ -t 0 ] && [ -t 1 ]; then
+  TTY_FLAG="-it"
+fi
+exec docker exec $TTY_FLAG noca-operator noca-ctl noca "$@"

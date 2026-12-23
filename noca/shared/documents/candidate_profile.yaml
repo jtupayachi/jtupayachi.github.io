@@ -1,0 +1,278 @@
+# Verified Candidate Profile (extracted from Jose_Tupayachi_Resume_12182026.tex [_ind] & EN Cover Letter)
+# IMPORTANT: Never fabricate facts, dates, degrees, or employers. For fields marked ASK_USER_IF_REQUIRED,
+# pause and request user input/review via the HTML Control Center (:8095) / Web Desktop (:6080) rather than guessing.
+
+personal:
+  full_name: "Jose Alberto Tupayachi Silva"
+  first_name: "Jose"
+  middle_name: "Alberto"
+  last_name: "Tupayachi Silva"
+  preferred_last_name_single: "Tupayachi"
+  headline: "AI & Process Automation Engineer | Data, ML & Agentic Workflows"
+  phone: "661-365-5289"
+  phone_e164: "+16613655289"
+  primary_email: "jtupayac@vols.utk.edu"
+  secondary_email: "tupayachisja@ornl.gov"
+  city: "Knoxville"
+  state: "TN"
+  state_full: "Tennessee"
+  country: "United States"
+  postal_code: "37996"
+  linkedin_url: "https://www.linkedin.com/in/jose-tupayachi-582339147"
+  github_url: "https://github.com/jtupayachi"
+  website_url: "https://jtupayachi.github.io/"
+  google_scholar_url: "https://scholar.google.com/citations?user=Kyn6Et8AAAAJ"
+
+documents:
+  vm_documents_dir: "/home/ubuntu/Job_Documents/documents"
+  manifest_json: "/home/ubuntu/Job_Documents/documents/documents_manifest.json"
+  latest_date_tag: "12182026"
+  upload_policy: "ALWAYS upload a fresh local PDF file from /home/ubuntu/Job_Documents/documents/ on EVERY platform (LinkedIn, Indeed, Glassdoor, RippleMatch, and External ATS). NEVER rely on or select a previously saved/cached resume or cover letter stored on the job portal."
+  # 1) INDUSTRY TRACK (English — "_ind" means INDUSTRY! Default for corporate/industry/national-lab engineering roles; NEVER mix up with _Teaching)
+  resume_ind_named_pdf: "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Resume-12182026_ind.pdf"
+  resume_ind_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Resume_ind.pdf"
+  cover_letter_en_named_pdf: "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Cover Letter-12182026_EN.pdf"
+  cover_letter_en_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Cover_Letter_EN.pdf"
+  # 2) TEACHING / ACADEMIC TRACK ("_Teaching" — ONLY for university faculty, professor, lecturer, instructor, or academic teaching roles)
+  resume_teaching_named_pdf: "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Resume-12182026_Teaching.pdf"
+  resume_teaching_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Resume_Teaching.pdf"
+  cover_letter_en_teaching_named_pdf: "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Cover Letter-12182026_EN_Teaching.pdf"
+  cover_letter_en_teaching_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Cover_Letter_EN_Teaching.pdf"
+  teaching_philosophy_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Tupayachi_Teaching_Philosophy-2.pdf"
+  # 3) SPANISH INDUSTRY TRACK ("_ES" — Spanish resume + "_ES" Spanish Cover Letter, on hand for Spanish-language postings or Spain/LATAM roles)
+  resume_es_named_pdf: "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Resume-12182026_ES.pdf"
+  resume_es_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Resume_ES.pdf"
+  # NOTE: "_ES" Cover Letter means SPANISH Cover Letter (written in Spanish):
+  cover_letter_es_named_pdf: "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - Cover Letter-12182026_ES.pdf"
+  cover_letter_es_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_Cover_Letter_ES.pdf"
+  # Standalone References Sheet
+  references_named_pdf: "/home/ubuntu/Job_Documents/documents/Jose Alberto Tupayachi Silva - References-12182026.pdf"
+  references_pdf: "/home/ubuntu/Job_Documents/documents/Jose_Alberto_Tupayachi_Silva_References.pdf"
+  faq_answers_md: "/home/ubuntu/Job_Documents/documents/faq_answers.md"
+  applications_tracker_csv: "/home/ubuntu/Job_Documents/applications/applications_tracker.csv"
+
+cover_letter_teaching_text_fallback: |
+  Dear Search Committee,
+
+  I am writing this letter to express my interest in joining your department as a faculty member. I am a Ph.D. candidate in Industrial Engineering at the University of Tennessee, Knoxville, expecting to graduate in May 2027, as well as a researcher at Oak Ridge National Laboratory and a 2025-2026 IISE Future Faculty Fellow. My work sits at the intersection of operations research, simulation, and applied machine learning, and my goal in both teaching and advising is to help students apply quantitative methods thoughtfully to practical, open-ended engineering problems.
+
+  At UTK, I have served as a Teaching Assistant across undergraduate and graduate courses in simulation, reliability engineering, and engineering management, leading AnyLogic + deep reinforcement learning labs, industrial FMEA workshops, a guest lecture on digital twins at UCF, and reproducible Git research workshops. My research at ORNL and UTK (including the $3M DOE ARPA-E RECOIL cognitive freight digital twin, Vision Transformer SEM analysis, LangGraph scientific RAG, and federated prognostics) provides applied case studies for classroom instruction and student advising, complemented by prior industry data engineering experience at Indra, Globokas, and Enel Distribucion.
+
+  Thank you for your time and consideration. I would welcome the opportunity to discuss how my teaching, mentorship, and research can contribute to your department and students.
+
+  Sincerely,
+  Jose Alberto Tupayachi Silva
+
+cover_letter_es_text_fallback: |
+  Estimado equipo de seleccion:
+
+  Escribo esta carta para expresar mi interes en integrarme a su organizacion. Mi formacion es en Ingenieria Industrial y de Sistemas y, durante los ultimos anos, he trabajado en consultoria, energia, investigacion universitaria y un laboratorio nacional desarrollando pipelines de datos, modelos de aprendizaje automatico y herramientas de automatizacion de procesos. A lo largo de estas experiencias, mi enfoque ha sido convertir datos operativos y cientificos complejos en sistemas confiables que apoyen la toma de decisiones en el trabajo diario.
+
+  Actualmente me desempeno como Desarrollador en Oak Ridge National Laboratory, donde construyo flujos de trabajo de extremo a extremo en Python con aprendizaje automatico y modelos de lenguaje para equipos cientificos y de ingenieria. Mi trabajo incluye un driver acelerado por GPU para analisis espectral, un pipeline con Vision Transformer que clasifica microestructuras y defectos en mas de 1,000 imagenes de microscopia SEM y un sistema RAG con LangChain y LangGraph que contrasta mas de 200 articulos tecnicos conservando la trazabilidad de las fuentes. Tambien desarrolle un generador de aplicaciones geoespaciales en lenguaje natural basado en grafos de conocimiento y autovalidacion, registrado como divulgacion de propiedad intelectual en ORNL y publicado como imagen Docker.
+
+  De manera complementaria, en la University of Tennessee, Knoxville, trabajo como Asistente de Investigacion de Posgrado y fui Ingeniero Lider de IA y Datos en RECOIL, un gemelo digital cognitivo para el transporte de carga financiado con $3M por el DOE ARPA-E que modela mas de 100 nodos intermodales a nivel nacional. En este proyecto construi los flujos de optimizacion de rutas, pronostico de demanda de carga electrica y asistencia mediante grafos de conocimiento para analizar costos, emisiones y alternativas operativas ante cambios de clima y trafico.
+
+  Antes de iniciar mi posgrado, adquiri experiencia en produccion dentro de ingenieria de datos y analitica de negocio. En Indra lidere la migracion de tablas centrales con aproximadamente 18 millones de clientes desde un almacen Oracle heredado hacia un lakehouse particionado en AWS con PySpark y Scala, incorporando resolucion automatica de entidades, controles de calidad de datos e integracion continua con Jenkins. Previamente, en Globokas y Enel Distribucion, unifique fuentes transaccionales, de facturacion y de cobranzas en pipelines con BigQuery, Looker Studio y Power BI, y segmente una cartera de 1.6 millones de clientes para orientar campanas de cobranza.
+
+  Agradezco mucho su tiempo y consideracion, y quedo a su entera disposicion para conversar sobre como mi experiencia puede contribuir a los objetivos de su equipo.
+
+  Atentamente,
+  Jose Alberto Tupayachi Silva
+
+cover_letter_text_fallback: |
+  Dear Hiring Manager,
+
+  I am writing this letter to express my interest in joining your organization. My background is in Industrial and Systems Engineering, and over the past several years I have worked across consulting, energy, university research, and a national laboratory building data pipelines, machine learning models, and process automation tools. Across these roles, my focus has been on taking complex operational and scientific data and turning it into reliable software that people can use in everyday decision-making.
+
+  Currently, as a Developer at Oak Ridge National Laboratory, I build end-to-end machine learning and LLM workflows in Python for scientific and engineering teams. My work there includes a GPU-accelerated spectral analysis driver, a Vision Transformer pipeline that classifies microstructure and defects across more than 1,000 SEM images, and a LangChain and LangGraph retrieval workflow that cross-references over 200 technical papers while preserving source traceability. I also developed a natural language geospatial dashboard generator backed by knowledge graph reasoning and agent self-validation, which was filed as an ORNL intellectual property disclosure and released as a public Docker image.
+
+  In parallel with my role at ORNL, I have worked as a Graduate Research Assistant at the University of Tennessee, Knoxville, where I served as Lead AI and Data Engineer on RECOIL, a $3M DOE ARPA-E cognitive digital twin covering more than 100 intermodal freight nodes nationwide. On that project, I built the routing optimization, charging demand forecasting, and knowledge graph assistant workflows that allow planners to evaluate cost, emissions, and operational trade-offs as weather and traffic conditions change. Collaborating on applied projects in industrial prognostics and mobile health has also given me experience carrying prototypes from early modeling through to deployed software with real users.
+
+  Before graduate school, I gained production experience in data engineering and business analytics. At Indra, I led the migration of core customer tables covering roughly 18 million records from a legacy Oracle warehouse to a partitioned AWS lakehouse using PySpark and Scala, while putting automated entity resolution, data quality checks, and Jenkins CI/CD pipelines in place. Earlier, at Globokas and Enel Distribucion, I unified transactional, billing, and collections feeds into BigQuery, Looker Studio, and Power BI reporting pipelines, segmented 1.6 million utility customers to support collection campaigns, and built desktop billing automation and cost models in close partnership with Operations and Finance teams.
+
+  Whether working in a research lab or an operational business group, I care about writing maintainable code, validating data carefully, and communicating technical results in plain language to engineers and business stakeholders alike. Thank you for your time and consideration. I would welcome the opportunity to speak with you about how my background can support your team's work.
+
+  Sincerely,
+  Jose Alberto Tupayachi Silva
+
+summary: >-
+  Industrial & Systems Engineer working on AI, data pipelines, forecasting and ML models,
+  optimization tools, and LLM workflows across national-lab, energy, and consulting teams.
+  Combines simulation, reliability, and data science to support operational and technical decision-making.
+
+experience_years_summary:
+  total_relevant_experience_years: 6
+  python_ml_data_years: 6
+  sql_analytics_bi_years: 6
+  llm_rag_agentic_ai_years: 3
+  spark_aws_data_engineering_years: 4
+  optimization_simulation_or_years: 5
+  docker_linux_cloud_years: 4
+
+technical_skills:
+  process_automation_and_orchestration:
+    - "End-to-end workflow automation"
+    - "Agentic LLM & computer-use workflows (LangGraph, NVIDIA NOCA / Open Computer Agent, tool calling)"
+    - "Airflow"
+    - "Prefect"
+    - "Databricks Workflows"
+    - "Jenkins CI/CD"
+    - "Python and Bash/Shell scripting"
+    - "REST/GraphQL and Salesforce API integrations"
+    - "Automated data-quality checks, monitoring, and alerting"
+    - "Desktop & browser automation (NVIDIA NOCA, PyQt)"
+    - "Batch parallelization (Slurm, GNU Parallel)"
+  llm_and_agentic_frameworks:
+    - "NVIDIA NOCA (NVIDIA Open Computer Agent)"
+    - "NOCA"
+    - "LangChain"
+    - "LangGraph"
+    - "LiteLLM"
+    - "vLLM"
+    - "Ollama"
+    - "llama.cpp"
+    - "QLoRA fine-tuning"
+    - "BERT and sentence transformers"
+    - "Vector databases"
+    - "Knowledge graphs (Neo4j)"
+    - "Ontology-guided reasoning"
+  ai_and_machine_learning:
+    - "Machine learning engineering & deep learning"
+    - "LLMs, RAG, agentic AI workflows"
+    - "CNNs, 1D-CNN, Vision Transformers (ViT, Swin), Graph Neural Networks (GCN)"
+    - "PyTorch, TensorFlow, cuML"
+    - "Statistical & predictive modeling, clustering, Random Forest, LightGBM, XGBoost, explainable AI"
+  data_engineering:
+    - "Apache Spark (Scala/PySpark), Hadoop/MapReduce, Hive, Kafka"
+    - "ETL/ELT, batch and real-time streaming"
+    - "Delta Lake, Databricks Workflows, Unity Catalog, dbt"
+    - "Entity resolution, data quality, anomaly detection, dimensional modeling"
+    - "Snowflake, Amazon Redshift, BigQuery"
+  industrial_engineering_and_or:
+    - "Linear, integer, network-flow, and stochastic programming (Gurobi, CPLEX)"
+    - "Discrete-event simulation (AnyLogic)"
+    - "Reliability engineering (FMEA, remaining-useful-life prognostics)"
+    - "Supply chain & intermodal logistics, NetworkX, Agile/Scrum"
+  operations_and_business_analytics:
+    - "Excel (pivot tables, Power Query, financial models), SQL, Power BI, Tableau, Looker Studio"
+    - "Operational dashboards, demand/capacity forecasting, productivity modeling"
+  cloud_and_infrastructure:
+    - "AWS (S3, EMR, Redshift, SageMaker, ECS), Microsoft Azure, Google Cloud (BigQuery)"
+    - "Docker, Kubernetes, OpenShell, UNIX/Linux, KVM, Slurm, GNU Parallel (HPC), Jenkins, Git, GitLab"
+  databases:
+    - "PostgreSQL, MySQL, SQL Server, MongoDB, Cassandra, Neo4j"
+  languages:
+    - "Python, SQL, Scala, Java, R, SAS, STATA, SPSS, Bash, Dart, PHP, C++, CUDA"
+  web_mobile_and_apis:
+    - "Django, Flask, Streamlit, Dash, React, Flutter, Laravel, GetX, REST and GraphQL APIs"
+
+work_experience:
+  - title: "Developer"
+    company: "Oak Ridge National Laboratory"
+    location: "Oak Ridge, TN"
+    start_date: "2025-03"
+    end_date: "Present"
+    current: true
+    highlights:
+      - "Deployed GPU-accelerated (cuML) ToF-SIMS spectral analysis driver (PCA + autoencoder) and Vision Transformer pipeline classifying microstructure, defects, and phases across 1,000+ SEM images."
+      - "Built natural-language geospatial dashboard generator with knowledge-graph reasoning and agent self-validation (llama.cpp, LangChain, vLLM); filed as ORNL IP disclosure (2026) and released as public Docker image."
+      - "Fine-tuned multichannel Swin Vision Transformer for QA of wind speed/direction weather station data feeding CAPARS dispersion models; built 1D-CNN extreme weather forecasting models."
+      - "Deployed LangChain/LangGraph RAG workflow ingesting and cross-referencing 200+ technical papers with source traceability."
+
+  - title: "Graduate Research Assistant"
+    company: "University of Tennessee, Knoxville"
+    location: "Knoxville, TN"
+    start_date: "2022-08"
+    end_date: "Present"
+    current: true
+    highlights:
+      - "Lead AI/Data Engineer on $3M DOE ARPA-E RECOIL cognitive freight digital twin (100+ intermodal nodes), building routing optimization (15-20% projected CO2 reduction), TW-GCN EV charging demand forecasting (MAE 0.064), and Neo4j + LLM trade-off assistant."
+      - "Parallelized HPC runs (Slurm, GNU Parallel), shipped award-winning Flutter mobile health apps (SmartShots, ACTAPP) to App Store and Google Play, and published federated prognostics models."
+
+  - title: "Data Engineer"
+    company: "Indra"
+    location: "Lima, Peru"
+    start_date: "2022-03"
+    end_date: "2022-08"
+    current: false
+    highlights:
+      - "Led migration of 3 core tables (~18M customers, ~5,000 variables) from Oracle warehouse to partitioned AWS lakehouse (S3, EMR, Hive) using PySpark/Scala, reducing ETL runtime from 3-4 hours to ~40-45 minutes."
+      - "Built entity resolution/deduplication, data-quality engine, and Jenkins CI/CD pipelines."
+
+  - title: "Business Intelligence Analyst"
+    company: "Globokas"
+    location: "Lima, Peru"
+    start_date: "2022-01"
+    end_date: "2022-03"
+    current: false
+    highlights:
+      - "Integrated 10+ transactional, collections, billing, and payment-center sources into unified BigQuery, Looker Studio, and Power BI pipelines."
+
+  - title: "Data Analyst"
+    company: "Enel Distribucion"
+    location: "Lima, Peru"
+    start_date: "2020-11"
+    end_date: "2021-12"
+    current: false
+    highlights:
+      - "Segmented 1.6M utility customers via K-Means/hierarchical clustering (~15% collection hit-rate improvement), built PyQt billing automation tool, and delivered SQL/T-SQL, Power BI, Tableau, and Excel operational models."
+
+  - title: "Developer, Portfolio Valuation"
+    company: "GPS Management"
+    location: "Lima, Peru"
+    start_date: "2020-08"
+    end_date: "2020-11"
+    current: false
+    highlights:
+      - "Automated loan-scoring workflow with ML and financial models for NPL recovery and portfolio valuation."
+
+  - title: "IT Intern"
+    company: "Quiron Salud"
+    location: "Lima, Peru"
+    start_date: "2019-01"
+    end_date: "2019-08"
+    current: false
+    highlights:
+      - "Maintained healthcare plan information systems and supported EHR integration and database administration."
+
+education:
+  - degree: "Master of Science (M.S.)"
+    field: "Industrial Engineering"
+    school: "University of Tennessee, Knoxville"
+    start_date: "2022-08"
+    end_date: "2024-05"
+    gpa: "3.93"
+  - degree: "Bachelor of Science (B.S.)"
+    field: "Industrial Engineering"
+    school: "Pontifical Catholic University of Peru"
+    start_date: "2014-03"
+    end_date: "2019-05"
+
+certifications:
+  - "Microsoft Fabric Analytics Engineer Associate (DP-600)"
+  - "Microsoft Fabric Data Engineer Associate (DP-700)"
+  - "Microsoft Transact-SQL (T-SQL)"
+  - "AWS"
+  - "Google Cloud"
+
+references:
+  - name: "Soham Das"
+    title: "Assistant Professor, University of Tennessee, Knoxville"
+    email: "sdas43@tennessee.edu"
+  - name: "Xiao-Ying Yu"
+    title: "Group Leader, Oak Ridge National Laboratory"
+    email: "yuxiaoying@ornl.gov"
+  - name: "Bill Hicks"
+    title: "Instructor, University of Tennessee, Knoxville"
+    email: "william.hicks@tennessee.edu"
+  - name: "Carla Arbogast"
+    title: "Director MSIE, University of Tennessee, Knoxville"
+    email: "carboga1@utk.edu"
+
+sensitive_questions_policy:
+  work_authorization_us: "Yes"
+  visa_sponsorship_required: "No"
+  desired_salary_usd: "ASK_USER_IF_REQUIRED (Update in candidate_profile.yaml once)"
+  relocation_willingness: "Yes"
+  remote_hybrid_onsite: "Open to Remote, Hybrid, and On-site"
+  eeo_voluntary_disclosures: "Prefer not to say / Decline to self-identify (unless user specifies otherwise in candidate_profile.yaml)"

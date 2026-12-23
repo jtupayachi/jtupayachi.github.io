@@ -1,0 +1,102 @@
+services:
+  noca-ubuntu-vm:
+    build:
+      context: ./vm
+      dockerfile: Dockerfile
+    image: noca-local/ubuntu-gui-vm:24.04
+    container_name: noca-ubuntu-vm
+    hostname: noca-ubuntu-vm
+    restart: unless-stopped
+    devices:
+      - /dev/kvm:/dev/kvm
+    cap_add:
+      - NET_ADMIN
+    environment:
+      VM_USER: ${VM_USER:-ubuntu}
+      VM_PASSWORD: ${VM_PASSWORD}
+      VM_CPUS: ${VM_CPUS:-4}
+      VM_RAM_MB: ${VM_RAM_MB:-8192}
+      VM_DISK_SIZE: ${VM_DISK_SIZE:-40G}
+      VM_STORAGE_DIR: /vm-storage
+      VM_SHARED_DIR: /shared
+    volumes:
+      - ${NOCA_STORAGE_ROOT:-/mnt/ceph_drive/noca_storage}/vm:/vm-storage
+      - ./shared:/shared
+    ports:
+      - "127.0.0.1:${NOVNC_PORT:-6080}:6080"
+    networks:
+      noca-net:
+        ipv4_address: 172.30.0.10
+
+  noca-operator:
+    build:
+      context: ./operator
+      dockerfile: Dockerfile
+      args:
+        NOCA_TAG: ${NOCA_TAG:-v0.0.2}
+    image: noca-local/operator:${NOCA_TAG:-v0.0.2}
+    container_name: noca-operator
+    hostname: noca-operator
+    restart: unless-stopped
+    privileged: true
+    depends_on:
+      - noca-ubuntu-vm
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      NOCA_TAG: ${NOCA_TAG:-v0.0.2}
+      LOCAL_API_KEY: ${LOCAL_API_KEY:-local-vllm}
+      DIND_STORAGE_DIR: /dind-storage
+      DIND_DISK_SIZE: 30G
+    tmpfs:
+      - /run/user/1000:rw,nosuid,nodev,uid=1000,gid=1000,mode=0700
+    volumes:
+      - ${NOCA_STORAGE_ROOT:-/mnt/ceph_drive/noca_storage}/dind:/dind-storage
+      - ./shared:/workspace/shared
+      - ./skills:/workspace/skills:ro
+      - ./scripts:/workspace/scripts:ro
+    networks:
+      noca-net:
+        ipv4_address: 172.30.0.20
+
+  noca-dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    image: noca-local/dashboard:v0.0.2
+    container_name: noca-dashboard
+    hostname: noca-dashboard
+    restart: unless-stopped
+    depends_on:
+      - noca-operator
+      - noca-ubuntu-vm
+    environment:
+      DASHBOARD_PORT: 8095
+      NOCA_SANDBOX: ${NOCA_SANDBOX:-job-apply}
+      VM_NAME: ${VM_NAME:-ubuntu-gui}
+      VM_HOST: 172.30.0.10
+      VM_SSH_PORT: 2222
+      VM_USER: ${VM_USER:-ubuntu}
+      VM_PASSWORD: ${VM_PASSWORD}
+      NOVNC_PORT: ${NOVNC_PORT:-6080}
+      SHARED_DIR: /shared
+      RESUMES_SRC_DIR: /resumes_src
+      FAQ_SRC_FILE: /faq_src/answers.md
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./shared:/shared
+      - ../latex_resume/resumes:/resumes_src:ro
+      - ../faq_resume:/faq_src:ro
+    ports:
+      - "0.0.0.0:${DASHBOARD_PORT:-8095}:8095"
+    networks:
+      noca-net:
+        ipv4_address: 172.30.0.30
+
+networks:
+  noca-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

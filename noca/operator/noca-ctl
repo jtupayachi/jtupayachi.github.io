@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec sudo -u ubuntu -H env \
+  HOME=/home/ubuntu \
+  USER=ubuntu \
+  PATH=/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+  XDG_RUNTIME_DIR=/run/user/1000 \
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus \
+  DOCKER_HOST=unix:///var/run/docker.sock \
+  NOCA_COSIGN_BIN=/usr/local/bin/cosign \
+  LOCAL_API_KEY="${LOCAL_API_KEY:-local-vllm}" \
+  OPENAI_API_KEY="${OPENAI_API_KEY:-local-vllm}" \
+  NVIDIA_API_KEY="${NVIDIA_API_KEY:-}" \
+  "$@"
